@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ULTRON | Pseudoscience</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#070b14;--card:#101828;--line:#1e2a44;--txt:#e6edf7;--mut:#7d8aa5;--a:#22d3ee;--b:#8b5cf6}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0b1222,#120d24)}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-weight:900;color:#06101c}
+.t b{display:block;letter-spacing:2px;font-size:15px}.t small{color:var(--mut);font-size:11px}
+.sp{flex:1}
+select,.ib{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13px}
+.ib.on{border-color:var(--a);color:var(--a)}
+#links{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid var(--line)}
+#links a{white-space:nowrap;font-size:12px;color:var(--a);border:1px solid var(--line);border-radius:20px;padding:5px 11px;text-decoration:none;background:var(--card)}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.75;font-size:14.5px;word-break:break-word}
+.u{align-self:flex-start;background:linear-gradient(135deg,#0e7490,#6d28d9);border-bottom-right-radius:4px}
+.a{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m pre{background:#060a12;border-radius:8px;padding:8px;overflow-x:auto;direction:ltr;text-align:left;white-space:pre-wrap;margin:6px 0}
+.m code{background:#060a12;padding:1px 5px;border-radius:5px;direction:ltr;unicode-bidi:embed}
+.chips{display:flex;gap:7px;padding:0 12px 8px;overflow-x:auto}
+.chips button{white-space:nowrap;background:transparent;color:var(--mut);border:1px dashed var(--line);border-radius:18px;padding:6px 12px;font-size:12px}
+#bar{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0b1222}
+textarea{flex:1;resize:none;max-height:120px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:14.5px;outline:none}
+textarea:focus{border-color:var(--a)}
+.rb{width:44px;height:44px;border-radius:50%;border:0;font-size:18px;color:#06101c;background:linear-gradient(135deg,var(--a),var(--b))}
+.rb.mic{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.rb.rec{background:#ef4444;color:#fff;animation:p 1s infinite}
+@keyframes p{50%{opacity:.5}}
+.hint{color:var(--mut);font-size:12px;text-align:center;padding:30px 20px;line-height:2}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">U</div>
+  <div class="t"><b>ULTRON</b><small>Pseudoscience</small></div>
+  <div class="sp"></div>
+  <select id="tier"><option value="fast">⚡ سريع</option><option value="smart" selected>🧠 ذكي</option><option value="deep">🔬 عميق</option></select>
+  <button class="ib" id="spk" title="رد صوتي">🔊</button>
+  <button class="ib" id="clr" title="مسح">🗑</button>
+</header>
+<div id="links"></div>
+<div id="msgs"></div>
+<div class="chips" id="chips">
+  <button>اشرح لي ببساطة</button><button>لخّص لي</button><button>اختبرني بـ 5 أسئلة</button><button>قارن بين</button>
+</div>
+<div id="bar">
+  <button class="rb mic" id="mic">🎙</button>
+  <textarea id="inp" rows="1" placeholder="اسأل ULTRON..."></textarea>
+  <button class="rb" id="send">➤</button>
+</div>
+
+<script>
+// ====== الإعدادات: غيّر هذا السطر فقط ======
+const GATEWAY = "https://YOUR-WORKER.workers.dev";
+// روابط مشاريعك (غيّرها أو احذف ما لا تريد). الشكل: ["الاسم","رابط تيليجرام"]
+const LINKS = [
+  ["📚 بنك الأسئلة","https://t.me/YourBot/qbank"],
+  ["🃏 فلاش كارد","https://t.me/YourBot/cards"],
+  ["🗓 منظم الخطط","https://t.me/YourBot/plan"]
+];
+// ===========================================
+const SYS = "أنت ULTRON، مساعد دراسي ذكي لطلاب الطب من Pseudoscience. أجب بالعربية الواضحة مع إبقاء المصطلحات الطبية بالإنجليزية. كن دقيقاً ومختصراً ومنظماً. لا تخترع معلومات؛ إن لم تكن متأكداً فقل ذلك.";
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try{tg.setHeaderColor("#0b1222");tg.setBackgroundColor("#070b14");}catch(e){} }
+const INIT = tg ? tg.initData : "";
+const $ = (id) => document.getElementById(id);
+const msgsEl = $("msgs"), inp = $("inp");
+let hist = [], busy = false, ctl = null, speak = false;
+try { hist = JSON.parse(localStorage.getItem("ul_h") || "[]"); speak = localStorage.getItem("ul_s") === "1"; } catch (e) {}
+const save = () => { try { localStorage.setItem("ul_h", JSON.stringify(hist.slice(-20))); } catch (e) {} };
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const md = (s) => esc(s).replace(/```(?:\w*\n)?([\s\S]*?)```/g, "<pre>$1</pre>").replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/^#{1,3} (.+)$/gm, "<b>$1</b>").replace(/\n/g, "<br>");
+function add(role, text) { const d = document.createElement("div"); d.className = "m " + (role === "user" ? "u" : "a"); d.innerHTML = role === "user" ? esc(text).replace(/\n/g, "<br>") : md(text); msgsEl.appendChild(d); msgsEl.scrollTop = msgsEl.scrollHeight; return d; }
+function render() {
+  msgsEl.innerHTML = "";
+  if (!hist.length) msgsEl.innerHTML = '<div class="hint">أهلاً، أنا <b>ULTRON</b> 👋<br>اكتب سؤالك أو اضغط 🎙 وتكلّم.<br>🔊 لتفعيل الرد الصوتي.</div>';
+  hist.forEach((m) => add(m.role, m.content));
+}
+LINKS.forEach(([n, u]) => { const a = document.createElement("a"); a.textContent = n; a.href = "#"; a.onclick = (e) => { e.preventDefault(); tg ? tg.openTelegramLink(u) : window.open(u); }; $("links").appendChild(a); });
+if (!LINKS.length) $("links").remove();
+$("spk").classList.toggle("on", speak);
+$("spk").onclick = () => { speak = !speak; $("spk").classList.toggle("on", speak); try { localStorage.setItem("ul_s", speak ? "1" : "0"); } catch (e) {} if (!speak) speechSynthesis.cancel(); };
+$("clr").onclick = () => { hist = []; save(); render(); speechSynthesis.cancel(); };
+document.querySelectorAll("#chips button").forEach((b) => b.onclick = () => { inp.value = b.textContent + " "; inp.focus(); });
+inp.oninput = () => { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight, 120) + "px"; };
+
+function say(t) {
+  if (!speak || !("speechSynthesis" in window)) return;
+  const clean = t.replace(/```[\s\S]*?```/g, " ").replace(/[*#`_>|-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 600);
+  if (!clean) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(clean); u.lang = "ar-SA"; u.rate = 0.95; speechSynthesis.speak(u);
+}
+
+async function send() {
+  if (busy) { ctl && ctl.abort(); return; }
+  const text = inp.value.trim(); if (!text) return;
+  if (!INIT) { add("assistant", "⚠️ افتح التطبيق من داخل تيليجرام (من البوت)."); return; }
+  inp.value = ""; inp.style.height = "auto";
+  if (!hist.length) msgsEl.innerHTML = "";
+  hist.push({ role: "user", content: text }); add("user", text);
+  const el = add("assistant", "..."); let out = "";
+  busy = true; $("send").textContent = "■"; ctl = new AbortController();
+  try {
+    const r = await fetch(GATEWAY + "/v1/chat", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", "x-init-data": INIT },
+      body: JSON.stringify({ tier: $("tier").value, stream: true, messages: [{ role: "system", content: SYS }, ...hist.slice(-12)] }) });
+    if (!r.ok) { let m = r.status; try { m = (await r.json()).error || m; } catch (e) {} throw new Error(m); }
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split("\n"); buf = lines.pop();
+      for (const l of lines) {
+        if (!l.startsWith("data:")) continue;
+        const d = l.slice(5).trim(); if (d === "[DONE]") continue;
+        try { const t = JSON.parse(d).choices[0].delta.content; if (t) { out += t; el.innerHTML = md(out); msgsEl.scrollTop = msgsEl.scrollHeight; } } catch (e) {}
+      }
+    }
+    if (!out) el.innerHTML = "⚠️ رد فارغ، أعد المحاولة.";
+    else { hist.push({ role: "assistant", content: out }); save(); say(out); }
+  } catch (e) {
+    if (e.name === "AbortError") { if (out) { hist.push({ role: "assistant", content: out }); save(); } else el.remove(); }
+    else { el.innerHTML = "⚠️ " + esc(String(e.message || e)); hist.pop(); }
+  }
+  busy = false; $("send").textContent = "➤";
+}
+$("send").onclick = send;
+inp.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && window.innerWidth > 700) { e.preventDefault(); send(); } };
+
+// ---- voice input ----
+let rec = null, chunks = [];
+$("mic").onclick = async () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!INIT) { add("assistant", "⚠️ افتح التطبيق من داخل تيليجرام."); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    rec = new MediaRecorder(stream); chunks = [];
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      $("mic").classList.remove("rec"); $("mic").textContent = "🎙";
+      const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+      if (blob.size < 1500) return;
+      inp.placeholder = "جاري تحويل الصوت..."; 
+      const ext = /mp4|aac/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
+      const fd = new FormData(); fd.append("file", blob, "v." + ext); fd.append("lang", "ar");
+      try {
+        const r = await fetch(GATEWAY + "/v1/stt", { method: "POST", headers: { "x-init-data": INIT }, body: fd });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+        inp.value = (inp.value + " " + j.text).trim(); inp.oninput(); inp.focus();
+      } catch (e) { add("assistant", "⚠️ " + esc(String(e.message || e))); }
+      inp.placeholder = "اسأل ULTRON...";
+    };
+    rec.start(); $("mic").classList.add("rec"); $("mic").textContent = "■";
+  } catch (e) { add("assistant", "⚠️ لم يُسمح بالميكروفون. استخدم ميكروفون كيبورد الهاتف بدلاً منه."); }
+};
+render();
+</script>
+</body>
+</html>
