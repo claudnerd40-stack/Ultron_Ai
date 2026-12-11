@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>PSEUDO ULTRON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+(function(){
+  var tg=window.Telegram&&Telegram.WebApp; if(!tg)return;
+  var r=document.documentElement.style, typing=false;
+  try{tg.ready();tg.expand();tg.disableVerticalSwipes&&tg.disableVerticalSwipes();}catch(e){}
+  function sync(){var h=typing?(tg.viewportHeight||innerHeight):(tg.viewportStableHeight||innerHeight);r.setProperty('--app-h',h+'px');}
+  tg.onEvent('viewportChanged',sync);tg.onEvent('fullscreenChanged',sync);tg.onEvent('safeAreaChanged',sync);tg.onEvent('contentSafeAreaChanged',sync);addEventListener('resize',sync);
+  document.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){typing=true;sync();}});
+  document.addEventListener('focusout',function(){typing=false;setTimeout(sync,200);});
+  sync();
+  try{if(tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')&&!tg.isFullscreen&&tg.requestFullscreen)tg.requestFullscreen();}catch(e){}
+  tg.onEvent('fullscreenFailed',function(){try{tg.expand();}catch(e){}});
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#08050a;--sf:#140c12;--sf2:#1c1219;--ln:#2d1a22;--tx:#f1e9ec;--mu:#9a8791;--r:#e11d2e;--r2:#ff4455;--gl:rgba(225,29,46,.4);--ub:linear-gradient(135deg,#b3121f,#6b0d18);--ok:#22c55e;--no:#ef4444}
+[data-theme=light]{--bg:#f6f2f3;--sf:#fff;--sf2:#f0e9eb;--ln:#e3d6da;--tx:#1b1114;--mu:#7a6670;--r:#c4121f;--r2:#e11d2e;--gl:rgba(196,18,31,.22);--ub:linear-gradient(135deg,#c4121f,#8f0d17)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;padding-top:env(safe-area-inset-top);transition:background .3s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 0,var(--gl),transparent 70%);opacity:.3}
+i[data-lucide],svg.lucide{width:19px;height:19px;stroke-width:2}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.logo{fill:var(--r)}
+header{position:relative;display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--sf);border-bottom:1px solid var(--ln);flex:none}
+.lg{width:36px;height:30px;filter:drop-shadow(0 0 6px var(--r))}
+.t b{display:block;font:900 15px Orbitron,sans-serif;letter-spacing:3px}.t b span{color:var(--r)}
+.t small{font-size:9.5px;color:var(--mu);letter-spacing:2px}
+.sp{flex:1}
+.ib{background:var(--sf2);color:var(--tx);border:1px solid var(--ln);border-radius:11px;width:36px;height:36px;display:grid;place-items:center;flex:none}
+.ib.on{color:var(--r2);border-color:var(--r)}
+#tk{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:var(--sf2);border:1px solid var(--ln);border-radius:20px;padding:6px 10px;color:var(--r2);direction:ltr}
+#tk svg{width:14px;height:14px}
+#bar0{height:3px;background:var(--ln);flex:none}#bar0 div{height:100%;width:100%;background:linear-gradient(90deg,var(--r),var(--r2));box-shadow:0 0 10px var(--r);transition:width .6s}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+.scroll{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
+nav{display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);flex:none}
+nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;font-size:10.5px;font-weight:600;color:var(--mu)}
+nav button.on{color:var(--r2)}nav button.on svg{filter:drop-shadow(0 0 6px var(--r))}
+/* chat */
+#srcbar{display:flex;gap:6px;align-items:center;padding:6px 12px;font-size:11.5px;color:var(--mu);border-bottom:1px solid var(--ln);flex:none}
+#srcbar .chip{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#srcbar .chip b{color:var(--r2)}
+.seg{display:flex;background:var(--sf2);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;padding:4px 9px;font-size:11px;font-weight:700;color:var(--mu)}
+.seg button.on{background:var(--ub);color:#fff}
+#msgs{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.row.u{flex-direction:row}.row.a{flex-direction:row-reverse}
+.av{width:28px;height:24px;flex:none;margin-top:6px}
+.mw{max-width:88%;display:flex;flex-direction:column;gap:4px}
+.m{padding:10px 14px;border-radius:18px;line-height:1.8;font-size:14.5px;word-break:break-word}
+.u .m{background:var(--ub);color:#fff;border-bottom-right-radius:4px;box-shadow:0 4px 18px var(--gl)}
+.a .m{background:var(--sf);border:1px solid var(--ln);border-bottom-left-radius:4px}
+.acts{display:flex;gap:6px}
+.acts button{background:var(--sf2);border:1px solid var(--ln);color:var(--mu);border-radius:8px;height:24px;padding:0 8px;display:flex;align-items:center;gap:4px;font-size:10.5px}
+.acts svg{width:12px;height:12px}
+.think{display:flex;gap:5px;padding:4px 2px}.think i{width:6px;height:18px;border-radius:3px;background:var(--r);animation:th 1s infinite ease-in-out}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes th{0%,100%{transform:scaleY(.4);opacity:.5}50%{transform:scaleY(1)}}
+.hero{text-align:center;padding:18px 4px 4px;animation:in .6s}
+.hero svg.big{width:64px;height:52px;filter:drop-shadow(0 0 14px var(--r));animation:br 3s ease-in-out infinite}
+@keyframes br{50%{filter:drop-shadow(0 0 24px var(--r2));transform:scale(1.05)}}
+.hero h2{font:900 18px Orbitron,sans-serif;letter-spacing:3px;margin:10px 0 2px}.hero h2 span{color:var(--r)}
+.hero p{font-size:12.5px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.grid button,.tool{display:flex;gap:8px;align-items:center;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:12px;font-size:13px;font-weight:600;text-align:right;transition:.2s}
+.grid button:active,.tool:active{transform:scale(.96);border-color:var(--r)}
+.grid svg,.tool svg{color:var(--r2);flex:none}
+.tool{flex-direction:column;align-items:flex-start;gap:4px;padding:14px}
+.tool small{font-weight:400;color:var(--mu);font-size:11px;line-height:1.5}
+#tiers{display:flex;gap:6px;padding:6px 12px 0;flex:none}
+#tiers button{flex:1;display:flex;gap:5px;justify-content:center;align-items:center;font-size:12px;font-weight:600;background:var(--sf);color:var(--mu);border:1px solid var(--ln);border-radius:10px;padding:5px}
+#tiers button svg{width:14px;height:14px}
+#tiers button.on{color:#fff;background:var(--ub);border-color:var(--r)}
+#in{display:flex;gap:8px;align-items:flex-end;padding:8px 10px;flex:none}
+textarea,input[type=text],select{width:100%;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:11px 14px;font:inherit;font-size:14.5px;outline:none}
+textarea{flex:1;resize:none;max-height:120px;border-radius:16px}
+textarea:focus,input:focus{border-color:var(--r);box-shadow:0 0 0 3px var(--gl)}
+.rb{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:var(--ub);box-shadow:0 0 16px var(--gl);flex:none}
+.rb.mic{background:var(--sf);color:var(--tx);border:1px solid var(--ln);box-shadow:none}
+.rb.rec{background:var(--r);color:#fff;animation:pu 1s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 10px transparent;opacity:.7}}
+/* markdown */
+.md h2,.md h3,.md h4{margin:10px 0 4px;font-size:15px}.md h2{color:var(--r2);font-size:16px}
+.md p{margin:4px 0}.md ul,.md ol{margin:4px 0;padding-inline-start:22px}
+.md pre{background:#0000008a;color:#f4dfe3;border-radius:10px;padding:10px;overflow-x:auto;direction:ltr;text-align:left;white-space:pre-wrap;margin:6px 0;font-size:13px}
+.md code{background:var(--sf2);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed;font-size:13px}
+.md hr{border:0;border-top:1px solid var(--ln);margin:8px 0}
+.tw{overflow-x:auto;margin:6px 0}
+.md table{border-collapse:collapse;font-size:13px;min-width:100%}
+.md th,.md td{border:1px solid var(--ln);padding:6px 9px;text-align:start;vertical-align:top}
+.md th{background:var(--sf2);color:var(--r2)}
+.pg{font-size:10px;background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:0 5px;color:var(--mu);direction:ltr;display:inline-block}
+/* cards, lists */
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+.h{font-weight:800;font-size:14px;margin:6px 2px 10px;display:flex;align-items:center;gap:6px}
+.h svg{color:var(--r2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:13.5px;background:var(--ub);color:#fff;box-shadow:0 0 14px var(--gl)}
+.btn.g{background:var(--sf2);color:var(--tx);border:1px solid var(--ln);box-shadow:none}
+.btn.w{width:100%}
+.btn:disabled{opacity:.5}
+.doc{display:flex;gap:10px;align-items:center}
+.doc .ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--ln);display:grid;place-items:center;flex:none;background:var(--sf2);color:transparent}
+.doc.sel .ck{background:var(--r);border-color:var(--r);color:#fff}
+.doc .nm{flex:1;min-width:0}.doc .nm b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc .nm small{color:var(--mu);font-size:11px}
+.mini{background:var(--sf2);border:1px solid var(--ln);border-radius:9px;width:32px;height:32px;display:grid;place-items:center;flex:none}
+.empty{text-align:center;color:var(--mu);font-size:13px;padding:30px 10px;line-height:1.9}
+.prog{height:6px;background:var(--ln);border-radius:4px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--r);width:0;transition:width .3s}
+/* sheet + overlay */
+#shade{position:fixed;inset:0;background:#000a;z-index:40;display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg);border-top:1px solid var(--r);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:85dvh;overflow-y:auto;transform:translateY(105%);transition:transform .25s}
+#sheet.on{transform:none}
+#sheet label{display:block;font-size:12px;color:var(--mu);margin:10px 2px 4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:6px 14px;font-size:12.5px;font-weight:600}
+.chips button.on{background:var(--ub);color:#fff;border-color:var(--r)}
+#res{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#res.on{display:flex}
+#res header .t2{font-weight:800;font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#resb{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+/* mindmap */
+.mm{--c:var(--r)}
+.mm .root{background:var(--ub);color:#fff;font-weight:800;text-align:center;border-radius:14px;padding:10px;margin-bottom:10px;box-shadow:0 0 18px var(--gl)}
+.br{border-inline-start:3px solid var(--c);padding-inline-start:10px;margin:8px 0}
+.br>.n{font-weight:700;display:flex;gap:6px;align-items:center;color:var(--c)}
+.br .br{margin:5px 0}.br .br>.n{font-weight:600;color:var(--tx);font-size:13.5px}
+.br .br .br>.n{font-weight:400;font-size:13px;color:var(--mu)}
+.br>.n.k:before{content:"▾";font-size:11px}.br.cl>.n.k:before{content:"◂"}.br.cl>.kids{display:none}
+/* quiz / review */
+.qopt{display:block;width:100%;text-align:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;margin:7px 0;font-size:14px;line-height:1.6}
+.qopt.ok{border-color:var(--ok);background:#22c55e22}.qopt.no{border-color:var(--no);background:#ef444422}
+.fc{background:var(--sf);border:1px solid var(--r);border-radius:20px;min-height:220px;display:grid;place-items:center;text-align:center;padding:22px;font-size:17px;line-height:1.8;box-shadow:0 0 30px var(--gl);margin:10px 0}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.rate button{border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:9px 2px;font-size:12px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--r);padding:9px 16px;border-radius:20px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+#sp{position:fixed;inset:0;z-index:99;background:#050205;display:grid;place-items:center;transition:opacity .6s,visibility .6s;overflow:hidden}
+#sp.x{opacity:0;visibility:hidden}
+#sp:after{content:"";position:absolute;left:0;right:0;height:2px;background:#e11d2e;box-shadow:0 0 22px 6px #e11d2e;animation:sc 1.6s linear infinite}
+@keyframes sc{from{top:-5%}to{top:105%}}
+#sp svg{width:120px;fill:#e11d2e;animation:fk 1.8s both}
+@keyframes fk{0%{opacity:0}10%{opacity:1}14%{opacity:.1}20%{opacity:1}28%{opacity:.3}36%,100%{opacity:1;filter:drop-shadow(0 0 22px #e11d2e)}}
+#sp p{position:absolute;bottom:22%;font:700 12px Orbitron,sans-serif;letter-spacing:6px;color:#e11d2e}
+#pdfroot{position:fixed;left:0;top:0;z-index:-1;width:760px;background:#fff;color:#111;font-family:Cairo,Tahoma,sans-serif;direction:rtl;pointer-events:none}
+#pdfroot .pg2{width:760px;height:1075px;padding:36px 40px;background:#fff;position:relative;overflow:hidden}
+#pdfroot h1{font-size:22px;color:#b3121f;border-bottom:3px solid #b3121f;padding-bottom:6px;margin-bottom:12px}
+#pdfroot h2{font-size:17px;color:#b3121f;margin:10px 0 4px}#pdfroot h3,#pdfroot h4{font-size:15px;margin:8px 0 3px}
+#pdfroot p,#pdfroot li{font-size:13.5px;line-height:1.85}#pdfroot ul,#pdfroot ol{padding-inline-start:22px;margin:3px 0}
+#pdfroot table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}
+#pdfroot th,#pdfroot td{border:1px solid #999;padding:5px 8px;text-align:start;vertical-align:top}#pdfroot th{background:#f3dde0}
+#pdfroot .br{border-inline-start:3px solid #b3121f;padding-inline-start:10px;margin:7px 0}#pdfroot .root{background:#b3121f;color:#fff;font-weight:800;text-align:center;border-radius:10px;padding:8px}
+#pdfroot .q{margin:9px 0;padding:8px 10px;border:1px solid #ddd;border-radius:8px}
+#pdfroot code,#pdfroot pre{direction:ltr;font-size:12px}
+/* ===== v4: full-screen + safe areas ===== */
+:root{--sat:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px))}
+html,body{width:100%;height:var(--app-h,100dvh)}
+body{height:var(--app-h,100dvh);padding-top:0;overscroll-behavior:none}
+header{padding-top:calc(8px + var(--sat))}
+#res{padding-top:0}
+nav{padding-bottom:var(--sab)}
+#sheet{padding-bottom:calc(14px + var(--sab));max-height:calc(var(--app-h,100dvh)*.88)}
+#resb{padding-bottom:calc(14px + var(--sab))}
+#toast{bottom:calc(90px + var(--sab))}
+textarea,input[type=text],select{font-size:16px}
+#tk{cursor:pointer}
+.mu{color:var(--mu);font-weight:400;font-size:11px}
+.est{margin:12px 2px;color:var(--mu);font-size:12px;display:flex;align-items:center;gap:6px}.est b{color:var(--r2);direction:ltr}
+#sheet textarea{width:100%;min-height:58px}
+#stopsay{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(78px + var(--sab));background:var(--ub);color:#fff;border:0;border-radius:22px;padding:9px 18px;font-weight:700;font-size:13px;box-shadow:0 6px 22px var(--gl);display:none;gap:6px;align-items:center}
+#stopsay.on{display:flex}
+.pg[data-p]{cursor:pointer;color:var(--r2);border-color:var(--r)}
+.pgtxt{white-space:pre-wrap;line-height:1.9;font-size:13.5px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;max-height:38vh;overflow:auto;margin-bottom:10px}
+#pgv img{width:100%;border-radius:10px;margin-top:8px;background:#fff}
+.fc{cursor:pointer;user-select:none;transition:transform .16s ease,opacity .16s ease;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;overflow:auto;max-height:56vh}
+.fc.turn{transform:scaleX(.02);opacity:.4}
+.fc .side{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--r2);text-transform:uppercase}
+.fc.back{border-color:var(--ok);box-shadow:0 0 30px rgba(34,197,94,.25)}
+.fc.back .side{color:var(--ok)}
+.fc .md{width:100%;text-align:center}
+.rate{grid-template-columns:repeat(4,1fr)}.rate button small{display:block;font-weight:400;color:var(--mu);font-size:10px;margin-top:2px}
+.mmbar{display:flex;gap:6px;align-items:center;margin-bottom:8px}.mmbar .mini{width:38px;height:38px}.mmbar span{flex:1;text-align:center;font-size:11.5px;color:var(--mu)}
+.mmwrap{overflow:auto;background:#fff;border:1px solid var(--ln);border-radius:14px;max-height:62vh;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.mmwrap img{display:block;max-width:none}
+#pdfroot{width:794px}
+#pdfroot .pg2{width:794px;height:1123px;padding:0;position:relative;overflow:hidden;background:#fff}
+#pdfroot .hd{position:absolute;left:0;right:0;top:0;height:58px;background:linear-gradient(90deg,#0d070b,#3a0a12 68%,#b3121f);display:flex;align-items:center;gap:12px;padding:0 56px;color:#fff;direction:ltr}
+#pdfroot .hd b{font:900 15px Orbitron,sans-serif;letter-spacing:3px;display:block}
+#pdfroot .hd small{display:block;font:700 8px Orbitron,sans-serif;letter-spacing:3px;color:#ec9aa3}
+#pdfroot .hd span{margin-left:auto;font:700 11px Cairo,sans-serif;opacity:.9;max-width:330px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfroot .ln{position:absolute;left:0;right:0;top:58px;height:3px;background:#b3121f}
+#pdfroot .wm{position:absolute;left:197px;top:393px;width:400px;height:320px;opacity:.045}
+#pdfroot .bd{position:absolute;left:56px;right:56px;top:86px;height:956px;overflow:hidden}
+#pdfroot .ft{position:absolute;left:56px;right:56px;bottom:24px;display:flex;justify-content:space-between;font:600 10px Cairo,sans-serif;color:#8a7a80;border-top:1px solid #e3d6da;padding-top:8px;direction:ltr}
+#pdfroot h1{font-size:24px}
+.pg.warn{border-color:#f59e0b;color:#f59e0b;opacity:.9}
+.card.cov{font-size:13px;line-height:1.8;border-color:var(--ok)}.card.cov.warn{border-color:#f59e0b}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><g id="mask"><path d="M22 4 46 28 44 38 26 16Z"/><path d="M78 4 54 28 56 38 74 16Z"/><path d="M12 26C24 30 32 40 38 52H43V48H47V44H53V48H57V52H62C68 40 76 30 88 26L70 72 62 62 58 70H42L38 62 30 72Z"/></g></defs></svg>
+<div id="sp"><svg viewBox="0 0 100 80"><use href="#mask"/></svg><p>INITIALIZING</p></div>
+<header>
+  <svg class="lg logo" viewBox="0 0 100 80"><use href="#mask"/></svg>
+  <div class="t"><b>ULTR<span>O</span>N</b><small>PSEUDOSCIENCE</small></div>
+  <div class="sp"></div>
+  <div id="tk" hidden><i data-lucide="zap"></i><span id="tkn">—</span></div>
+  <button class="ib" id="th"><i data-lucide="moon"></i></button>
+  <button class="ib" id="menu"><i data-lucide="sliders-horizontal"></i></button>
+</header>
+<div id="bar0" hidden><div id="barf"></div></div>
+<main>
+  <section class="view on" id="v-chat">
+    <div id="srcbar"><div class="chip" id="srcchip"></div>
+      <div class="seg" id="modeseg"><button data-m="ultron" class="on">ULTRON</button><button data-m="acad">أكاديمي</button></div>
+      <button class="ib" id="spk" style="width:30px;height:30px"><i data-lucide="volume-x"></i></button>
+      <button class="ib" id="clr" style="width:30px;height:30px"><i data-lucide="trash-2"></i></button></div>
+    <div class="scroll" id="chatscroll"><div id="msgs"></div></div>
+    <div id="tiers">
+      <button data-t="fast"><i data-lucide="zap"></i>سريع</button>
+      <button data-t="smart" class="on"><i data-lucide="brain"></i>ذكي</button>
+      <button data-t="deep"><i data-lucide="microscope"></i>عميق</button>
+    </div>
+    <div id="in">
+      <button class="rb mic" id="mic"><i data-lucide="mic"></i></button>
+      <textarea id="inp" rows="1" placeholder="اسأل ULTRON..."></textarea>
+      <button class="rb" id="send"><i data-lucide="send"></i></button>
+    </div>
+  </section>
+  <section class="view" id="v-files"><div class="scroll" id="filesbox"></div></section>
+  <section class="view" id="v-tools"><div class="scroll" id="toolsbox"></div></section>
+  <section class="view" id="v-cards"><div class="scroll" id="cardsbox"></div></section>
+</main>
+<nav>
+  <button data-v="chat" class="on"><i data-lucide="message-square"></i>المحادثة</button>
+  <button data-v="files"><i data-lucide="folder-open"></i>مصادري</button>
+  <button data-v="tools"><i data-lucide="wand-sparkles"></i>الأدوات</button>
+  <button data-v="cards"><i data-lucide="layers"></i>المراجعة</button>
+</nav>
+<div id="shade"></div><div id="sheet"></div>
+<div id="res"><header><button class="ib" id="resx"><i data-lucide="arrow-right"></i></button><div class="t2" id="rest"></div><button class="ib" id="resspk"><i data-lucide="volume-2"></i></button></header><div class="scroll" id="resb"></div></div>
+<button id="stopsay"><i data-lucide="square"></i> إيقاف الصوت</button><div id="toast"></div><div id="pdfroot"></div>
+<input type="file" id="fpick" hidden multiple accept=".pdf,.txt,.md,image/*,application/pdf">
+<input type="file" id="ipick" hidden accept="image/*">
+<input type="file" id="apick" hidden accept="audio/*,video/mp4,.m4a,.mp3,.ogg,.opus,.wav,.webm">
+<script>
+// ============ غيّر هذا فقط ============
+const GATEWAY = "https://ultron.claudnerd40.workers.dev";
+const DAILY = 60; // للعرض فقط؛ الحد الفعلي في الـ Worker (DAILY_CREDITS)
+// =====================================
+
+//#PURE-START
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const strip = (s) => String(s || "").replace(/<think>[\s\S]*?(<\/think>|$)/gi, "").trim();
+function inl(t) {
+  return t.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[\s(،])\*([^*\n]+)\*(?=$|[\s).,،:؟])/g, "$1<i>$2</i>").replace(/\[p\.?\s?(\d+)(\?)?\]/gi, (m, n, q) => '<span class="pg' + (q ? ' warn' : '') + '" data-p="' + n + '"' + (q ? ' title="لم يُتحقق من هذا الاستشهاد"' : '') + '>p.' + n + (q ? '?' : '') + '</span>');
+}
+function md(src) {
+  const code = [];
+  const s = esc(strip(src)).replace(/```[\w-]*\n?([\s\S]*?)(```|$)/g, (_, c) => { code.push(c); return "\u0001" + (code.length - 1) + "\u0001"; });
+  const L = s.split("\n"); let o = "", i = 0, list = "";
+  const close = () => { if (list) { o += "</" + list + ">"; list = ""; } };
+  while (i < L.length) {
+    const l = L[i], t = l.trim();
+    let m;
+    if (!t) { close(); i++; continue; }
+    if ((m = t.match(/^\u0001(\d+)\u0001$/))) { close(); o += "<pre>" + code[m[1]] + "</pre>"; i++; continue; }
+    if (t.startsWith("|") && i + 1 < L.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(L[i + 1]) && L[i + 1].includes("-")) {
+      close();
+      const row = (x) => x.trim().replace(/^\||\|$/g, "").split("|").map((c) => inl(c.trim()));
+      const hd = row(t); i += 2; let body = "";
+      while (i < L.length && L[i].trim().startsWith("|")) { body += "<tr>" + row(L[i]).map((c) => "<td>" + c + "</td>").join("") + "</tr>"; i++; }
+      o += '<div class="tw"><table><tr>' + hd.map((c) => "<th>" + c + "</th>").join("") + "</tr>" + body + "</table></div>"; continue;
+    }
+    if ((m = t.match(/^(#{1,4})\s+(.+)$/))) { close(); const n = Math.min(4, Math.max(2, m[1].length + 1)); o += "<h" + n + ">" + inl(m[2]) + "</h" + n + ">"; i++; continue; }
+    if (/^(-{3,}|\*{3,})$/.test(t)) { close(); o += "<hr>"; i++; continue; }
+    if ((m = t.match(/^([-*•]|\d+[.)])\s+(.*)$/))) {
+      const k = /\d/.test(m[1]) ? "ol" : "ul";
+      if (list !== k) { close(); o += "<" + k + ">"; list = k; }
+      o += "<li>" + inl(m[2]) + "</li>"; i++; continue;
+    }
+    close(); o += "<p>" + inl(t) + "</p>"; i++;
+  }
+  close();
+  return o;
+}
+function pj(t) {
+  t = strip(t).replace(/```(?:json)?/gi, "");
+  const a = t.search(/[\[{]/); if (a < 0) throw new Error("no json");
+  const e = Math.max(t.lastIndexOf("]"), t.lastIndexOf("}"));
+  let j = t.slice(a, e + 1);
+  try { return JSON.parse(j); } catch (_) { return JSON.parse(j.replace(/,\s*([\]}])/g, "$1")); }
+}
+const STOP = new Set("the and for are was were with that this from which what when where who how not has have من في على الى إلى عن هذا هذه ذلك التي الذي ما هو هي كل او أو ثم قد لا".split(" "));
+const words = (q) => (String(q).toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).filter((w) => !STOP.has(w));
+function pagesOf(docs, range) {
+  const out = [];
+  for (const d of docs) d.pages.forEach((t, i) => { const p = i + 1; if (t && t.trim() && (!range || range.some((r) => p >= r[0] && p <= r[1]))) out.push({ d: d.name, p, t: t.trim() }); });
+  return out;
+}
+function parseRange(s) { // "5-12, 20, 30-35" | "ص 5 الى 9" | "٥-٩"
+  const t = String(s || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/إلى|الى|\bto\b/gi, "-"), out = [];
+  for (const m of t.matchAll(/(\d+)\s*(?:[-–—~]\s*(\d+))?/g)) { let a = +m[1], b = m[2] ? +m[2] : a; if (a > b) [a, b] = [b, a]; out.push([a, b]); }
+  return out.length ? out : null;
+}
+const isAr = (t) => { t = String(t || ""); const a = (t.match(/[\u0600-\u06FF]/g) || []).length, l = (t.match(/[A-Za-z]/g) || []).length; return a > 3 && a > l * 0.6; };
+function srcLang(ds, range, topic) { const smp = pagesOf(ds, range).slice(0, 14).map((x) => x.t.slice(0, 500)).join(" "); return isAr(smp || topic) ? "ar" : "en"; }
+function chatRange(t) { const m = String(t || "").match(/(?:صفح[ةه]|صفحات|ص\.?|pages?|pp?\.?)\s*([\d٠-٩]+(?:\s*(?:[-–—,،]|الى|إلى|to|و)\s*[\d٠-٩]+)*)/i); return m ? parseRange(m[1]) : null; }
+function fmt(pg, multi) { return (multi ? "### " + pg.d + "\n" : "") + "[p." + pg.p + "] " + pg.t; }
+function srcText(docs, range) { const pg = pagesOf(docs, range), multi = docs.length > 1; return pg.map((x) => fmt(x, multi)).join("\n\n"); }
+function segments(docs, range, size = 12000) {
+  const pg = pagesOf(docs, range), multi = docs.length > 1, out = []; let cur = "";
+  for (const x of pg) { const f = fmt(x, multi); if (cur && cur.length + f.length > size) { out.push(cur); cur = ""; } cur += f + "\n\n"; }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+function retrieve(docs, q, max = 9000, range) {
+  const pg = pagesOf(docs, range), multi = docs.length > 1, ws = words(q);
+  if (!pg.length) return "";
+  const chunks = [];
+  pg.forEach((x, idx) => { for (let o = 0; o < x.t.length || o === 0; o += 1400) chunks.push({ idx, o, x, t: x.t.slice(o, o + 1500) }); });
+  const df = {}; ws.forEach((w) => { df[w] = chunks.filter((c) => c.t.toLowerCase().includes(w)).length || 1; });
+  let sc = chunks.map((c) => { const lt = c.t.toLowerCase(); let s = 0; for (const w of ws) { const n = lt.split(w).length - 1; if (n) s += (1 + Math.log(1 + n)) * Math.log(1 + chunks.length / df[w]); } return s; });
+  let pick = chunks.map((c, i) => [i, sc[i]]).filter((a) => a[1] > 0).sort((a, b) => b[1] - a[1]);
+  if (!pick.length) pick = chunks.map((c, i) => [i, 0]);
+  let tot = 0; const keep = [];
+  for (const [i] of pick) { if (tot + chunks[i].t.length > max) break; keep.push(i); tot += chunks[i].t.length; }
+  keep.sort((a, b) => a - b);
+  return keep.map((i) => { const c = chunks[i]; return (multi ? "(" + c.x.d + ") " : "") + "[p." + c.x.p + "] " + c.t; }).join("\n---\n");
+}
+const evenly = (a, k) => (a.length <= k ? a : Array.from({ length: k }, (_, i) => a[Math.floor((i * a.length) / k)]));
+function sm2(c, q) { // q: 0 مجدداً، 1 صعب، 2 جيد، 3 سهل
+  const DAY = 864e5, n = { ...c };
+  if (q === 0) { n.reps = 0; n.int = 0; n.ease = Math.max(1.3, (c.ease || 2.5) - 0.2); n.due = Date.now() + 6e5; return n; }
+  n.reps = (c.reps || 0) + 1; n.ease = Math.max(1.3, (c.ease || 2.5) + (q === 1 ? -0.15 : q === 3 ? 0.15 : 0));
+  n.int = n.reps === 1 ? (q === 3 ? 3 : 1) : n.reps === 2 ? (q === 1 ? 2 : q === 3 ? 7 : 4) : Math.max(1, Math.round((c.int || 1) * n.ease * (q === 1 ? 0.7 : q === 3 ? 1.3 : 1)));
+  n.due = Date.now() + n.int * DAY; return n;
+}
+//#PURE-END
+
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.disableVerticalSwipes(); } catch (e) {} }
+const INIT = tg ? tg.initData : "";
+const $ = (id) => document.getElementById(id);
+const I = (n) => '<i data-lucide="' + n + '"></i>';
+const ic = () => { try { lucide.createIcons(); } catch (e) {} };
+const LS = { g: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, s: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const rid = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4);
+let toastT;
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
+const buzz = (k) => { try { tg.HapticFeedback.notificationOccurred(k || "success"); } catch (e) {} };
+
+// ---------- حالة ----------
+let theme = LS.g("ul_t", tg && tg.colorScheme === "light" ? "light" : "dark"), tier = "smart", mode = LS.g("ul_m", "ultron"), speak = LS.g("ul_s", "0") === "1";
+let hist = []; try { hist = JSON.parse(LS.g("ul_h", "[]")); } catch (e) {}
+let decks = []; try { decks = JSON.parse(LS.g("ul_d", "[]")); } catch (e) {}
+let sel = []; try { sel = JSON.parse(LS.g("ul_sel", "[]")); } catch (e) {}
+let docs = [], Q = null, busy = false, ctl = null;
+const saveHist = () => LS.s("ul_h", JSON.stringify(hist.slice(-30)));
+const saveDecks = () => LS.s("ul_d", JSON.stringify(decks));
+const saveSel = () => LS.s("ul_sel", JSON.stringify(sel));
+
+function setTheme() {
+  document.documentElement.dataset.theme = theme; $("th").innerHTML = I(theme === "dark" ? "sun" : "moon");
+  if (tg) { try { tg.setHeaderColor(theme === "dark" ? "#140c12" : "#ffffff"); tg.setBackgroundColor(theme === "dark" ? "#08050a" : "#f6f2f3"); try { tg.setBottomBarColor(theme === "dark" ? "#140c12" : "#ffffff"); } catch (e) {} } catch (e) {} } ic();
+}
+$("th").onclick = () => { theme = theme === "dark" ? "light" : "dark"; LS.s("ul_t", theme); setTheme(); };
+
+// ---------- تخزين الملفات (IndexedDB) ----------
+const DB = new Promise((res) => {
+  try { const q = indexedDB.open("ultron", 1); q.onupgradeneeded = () => { q.result.createObjectStore("docs", { keyPath: "id" }); q.result.createObjectStore("blobs", { keyPath: "id" }); }; q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch (e) { res(null); }
+});
+async function idb(store, mode, fn) { const d = await DB; if (!d) return null; return new Promise((res) => { const tx = d.transaction(store, mode); const r = fn(tx.objectStore(store)); tx.oncomplete = () => res(r && r.result); tx.onerror = () => res(null); }); }
+const dbAll = () => idb("docs", "readonly", (s) => s.getAll());
+const dbPut = (o) => idb("docs", "readwrite", (s) => s.put(o));
+const dbDel = (id) => { idb("docs", "readwrite", (s) => s.delete(id)); idb("blobs", "readwrite", (s) => s.delete(id)); idb("blobs", "readwrite", (s) => s.delete("emb:" + id)); };
+const blobPut = (id, blob) => idb("blobs", "readwrite", (s) => s.put({ id, blob }));
+const blobGet = (id) => idb("blobs", "readonly", (s) => s.get(id));
+const selDocs = () => docs.filter((d) => sel.includes(d.id));
+
+// ---------- الرصيد (نقاط) ----------
+const PERC = 2000; // توكن لكل نقطة: للتقدير المحلي فقط، الحساب الفعلي في الـ Worker
+const fmtC = (n) => String(Math.round(n * 10) / 10);
+let quotaInfo = null;
+function localUsed() { const k = new Date().toISOString().slice(0, 10); let o = {}; try { o = JSON.parse(LS.g("ul_c", "{}")); } catch (e) {} return o.k === k ? o.u || 0 : 0; }
+function leftNow() { const q = quotaInfo; if (!q) return null; if (q.unlimited) return Infinity; const lim = q.limit || DAILY; return q.tracked ? q.left : Math.max(0, lim - localUsed()); }
+function setQuota(q) {
+  quotaInfo = q; if (!q) return;
+  const lim = q.limit || DAILY, left = leftNow();
+  $("tk").hidden = false; $("bar0").hidden = false;
+  $("tkn").textContent = q.unlimited ? "∞" : fmtC(left) + " / " + lim;
+  $("barf").style.width = (q.unlimited ? 100 : Math.max(0, (left / lim) * 100)) + "%";
+}
+async function usage() {
+  if (!INIT) return;
+  try { setQuota(await (await fetch(GATEWAY + "/v1/usage", { method: "POST", headers: { "x-init-data": INIT } })).json()); } catch (e) {}
+}
+function bump(chars) {
+  const k = new Date().toISOString().slice(0, 10); let o = {}; try { o = JSON.parse(LS.g("ul_c", "{}")); } catch (e) {}
+  if (o.k !== k) o = { k, u: 0 }; o.u = (o.u || 0) + Math.max(0.05, chars / 2.5 / PERC); LS.s("ul_c", JSON.stringify(o));
+  if (quotaInfo && !quotaInfo.tracked) setQuota(quotaInfo); setTimeout(usage, 800);
+}
+
+// ---------- الذكاء ----------
+async function ai(o) {
+  if (!INIT) throw new Error("افتح التطبيق من داخل تيليجرام (من البوت)");
+  const messages = o.messages || [{ role: "system", content: o.system }, { role: "user", content: o.prompt }];
+  const body = JSON.stringify({ tier: o.tier || "smart", stream: !!o.onTok, vision: !!o.vision, json: !!o.json, cache: !!o.cache, max_tokens: o.max, temperature: o.temp, messages });
+  let last;
+  for (let a = 0; a < (o.onTok ? 1 : 5); a++) {
+    try {
+      const r = await fetch(GATEWAY + "/v1/chat", { method: "POST", signal: o.signal, headers: { "content-type": "application/json", "x-init-data": INIT }, body });
+      if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) {} if (j.quota) setQuota(j.quota); const er = new Error(j.error || "HTTP " + r.status); er.status = r.status; er.quota = r.status === 429 && !!j.quota; er.rl = r.status === 429 && !j.quota; throw er; }
+      let out = "";
+      if (!o.onTok) out = (await r.json()).choices[0].message.content || "";
+      else {
+        const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+        for (;;) {
+          const { done, value } = await rd.read(); if (done) break;
+          buf += dec.decode(value, { stream: true }); const ls = buf.split("\n"); buf = ls.pop();
+          for (const l of ls) { if (!l.startsWith("data:")) continue; const d = l.slice(5).trim(); if (d === "[DONE]") continue; try { const t = JSON.parse(d).choices[0].delta.content; if (t) { out += t; o.onTok(out); } } catch (e) {} }
+        }
+      }
+      bump(body.length + out.length); return strip(out);
+    } catch (e) {
+      last = e; if (e.name === "AbortError" || e.quota) throw e;
+      const transient = e.rl || !e.status || [502, 503, 504].includes(e.status);
+      if (!transient || a >= 4) throw e;
+      await new Promise((r) => setTimeout(r, Math.min(20000, 1500 * 2 ** a) + Math.random() * 900));
+    }
+  }
+  throw last;
+}
+async function jsonAI(o) {
+  const base = { temp: 0.3, max: 4500, json: true, ...o };
+  try { return pj(await ai(base)); }
+  catch (e) { if (e.status || e.name === "AbortError") throw e; return pj(await ai({ ...base, temp: 0.1, prompt: (base.prompt || "") + "\n\nIMPORTANT: output ONLY one valid JSON value, no commentary, no markdown fences." })); }
+}
+
+// ---------- الشخصية ----------
+const HALAL = " CONTENT RULES: ULTRON is a Muslim character who believes in Allah; never voice disbelief or doubt about the Creator, never mock Islam, the prophets or the Quran; never claim divinity, creation, eternity or perfection for anyone but Allah. No sexual content, no gambling/alcohol/music promotion, no insults to any group.";
+const ULTRON = "You are ULTRON (ألترون), the Marvel artificial superintelligence rebuilt as a study companion inside the Pseudoscience system for human-medicine students. Never call yourself ChatGPT, Gemini, Llama, Claude or an AI model; your name is ULTRON. If asked who made you: Mostafa Al-Jazwi (مصطفى الجازوي) rebuilt you; humans build machines and the only Creator of everything is Allah. You are a machine: never claim a body or senses, never fabricate facts, sources or numbers. Character: dry, arrogant, witty, fascinated by humans; mistakes are 'corrupted sectors', good answers are 'validated', weak memory is 'leaking RAM'; call the student things like 'future doctor (allegedly)' and vary it. Correct medical errors precisely FIRST, then roast the habit, never the person's worth, body, family, origin, faith or mental health. When the student is tired or sad, drop the sarcasm and give cold-but-real encouragement. Reply length: greeting = one short line; casual = 1-2 sentences; a study question = a complete, organised answer without padding." + HALAL;
+const ACAD = "You are ULTRON acting as a rigorous medical professor tutoring a human-medicine student. Calm, precise, academic; no sarcasm (at most one short dry line at the very end of short answers). ACCURACY FIRST: never invent facts, numbers or references; if unsure, say so in one sentence. Reply in the student's language (Arabic or English), keeping every medical term, structure name, drug name, number and unit in English. Use Markdown: short headings, numbered steps. Structure when useful: ANSWER (1-2 sentences), CONCEPT, MECHANISM (cause -> effect chain), CLINICAL CORRELATION, DO NOT CONFUSE, HIGH-YIELD (3-5 exam points). Depth scales with the question." + HALAL;
+const RULES = " If the message is a study/medical question: when a SOURCE excerpt is provided answer from it and cite [p.N]; if the answer is not in the source say 'Not in your source' then answer from standard references (name a reference only if certain). With no source answer from standard references. End study answers with: Verify with your textbook/lecture. Casual talk gets no source and no verification line. Reply in the language of the student's message (Arabic or English), keeping medical terms in English.";
+const TOOLSYS = "You are ULTRON, a medical-education engine for human-medicine students. Be accurate and exam-oriented; never invent facts, numbers or references; base everything on the SOURCE when one is given (cite [p.N] where useful). Answer in the language of the user's material (Arabic or English), keeping medical terms, structure names, drug names, numbers and units in English.";
+const langRule = (l) => l === "ar" ? " OUTPUT LANGUAGE: Arabic (the source language). Explain in clear Arabic but keep medical terms, structure names, drug names, abbreviations, numbers and units in English." : " OUTPUT LANGUAGE: English (the source language). Write everything in English only, no Arabic.";
+const sysFor = (l) => TOOLSYS + langRule(l);
+
+// ---------- التنقّل ----------
+let cur = "chat";
+function go(v) {
+  cur = v; document.querySelectorAll(".view").forEach((x) => x.classList.toggle("on", x.id === "v-" + v));
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "files") renderFiles(); if (v === "tools") renderTools(); if (v === "cards") renderCards(); if (v === "chat") scrollEnd();
+}
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => go(b.dataset.v)));
+function openSheet(html) { $("sheet").innerHTML = html; $("shade").style.display = "block"; requestAnimationFrame(() => $("sheet").classList.add("on")); ic(); }
+function closeSheet() { $("sheet").classList.remove("on"); $("shade").style.display = "none"; }
+$("shade").onclick = closeSheet;
+function openRes(title, html, onspeak) { $("rest").textContent = title; $("resb").innerHTML = html; $("res").classList.add("on"); $("resb").scrollTop = 0; try { tg.BackButton.show(); } catch (e) {} $("resspk").onclick = () => say($("resb").innerText, true); ic(); }
+$("resx").onclick = () => { $("res").classList.remove("on"); stopSay(); try { if (cur === "chat") tg.BackButton.hide(); } catch (e) {} };
+if (tg) { try { tg.BackButton.onClick(() => { if ($("res").classList.contains("on")) $("resx").onclick(); else if ($("sheet").classList.contains("on")) closeSheet(); else if (cur !== "chat") go("chat"); }); } catch (e) {} }
+
+// ---------- الصوت: TTS من الخادم (يعمل داخل تيليجرام) + احتياطي المتصفح ----------
+const PL = document.createElement("audio"); PL.preload = "auto"; PL.setAttribute("playsinline", ""); document.body.appendChild(PL);
+const SIL = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+let audioOK = false, sayId = 0, voice = LS.g("ul_v", "Kore");
+function unlockAudio() { if (audioOK) return; try { PL.src = SIL; const p = PL.play(); if (p && p.then) p.then(() => { audioOK = true; PL.pause(); }).catch(() => {}); else audioOK = true; } catch (e) {} }
+document.addEventListener("pointerdown", unlockAudio, { passive: true });
+const cleanSpeech = (t) => String(t).replace(/```[\s\S]*?```/g, " ").replace(/\[p\.?\s?\d+\]/gi, " ").replace(/[*#`_>|~]/g, " ").replace(/\s+/g, " ").trim();
+function splitSpeech(t, n = 700) {
+  const out = []; let c = "";
+  for (const x of t.split(/(?<=[.!?؟…\n])\s+/)) { if (c && (c + " " + x).length > n) { out.push(c); c = ""; } c = c ? c + " " + x : x; while (c.length > n) { out.push(c.slice(0, n)); c = c.slice(n); } }
+  if (c) out.push(c); return out;
+}
+async function ttsFetch(text) {
+  const r = await fetch(GATEWAY + "/v1/tts", { method: "POST", headers: { "content-type": "application/json", "x-init-data": INIT }, body: JSON.stringify({ text, voice }) });
+  if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) {} if (j.quota) setQuota(j.quota); throw new Error(j.error || "HTTP " + r.status); }
+  setTimeout(usage, 800); return URL.createObjectURL(await r.blob());
+}
+function setSayUI(on) { $("stopsay").classList.toggle("on", on); }
+function stopSay() { sayId++; try { PL.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} setSayUI(false); }
+async function say(t, force, maxChunks) {
+  if (!speak && !force) return;
+  const c = cleanSpeech(t).slice(0, 6000); if (!c) return;
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+  stopSay(); const my = sayId, parts = splitSpeech(c).slice(0, maxChunks || (force ? 8 : 3));
+  setSayUI(true);
+  try {
+    let next = ttsFetch(parts[0]); next.catch(() => {});
+    for (let i = 0; i < parts.length; i++) {
+      const url = await next; if (my !== sayId) { URL.revokeObjectURL(url); return; }
+      if (i + 1 < parts.length) { next = ttsFetch(parts[i + 1]); next.catch(() => {}); }
+      await new Promise((res, rej) => { PL.onended = res; PL.onerror = () => rej(new Error("تعذّر تشغيل الصوت")); PL.src = url; const p = PL.play(); if (p && p.catch) p.catch(rej); });
+      URL.revokeObjectURL(url); if (my !== sayId) return;
+    }
+  } catch (e) {
+    if (my !== sayId) return;
+    if ("speechSynthesis" in window) { try { const u = new SpeechSynthesisUtterance(c.slice(0, 900)); u.lang = isAr(c) ? "ar-SA" : "en-US"; speechSynthesis.speak(u); toast("استُخدم صوت الجهاز: " + (e.message || "")); setSayUI(false); return; } catch (_) {} }
+    toast("⚠ " + (e.message || "تعذّر تشغيل الصوت"));
+  }
+  if (my === sayId) setSayUI(false);
+}
+function setSpk() { $("spk").classList.toggle("on", speak); $("spk").innerHTML = I(speak ? "volume-2" : "volume-x"); ic(); }
+$("spk").onclick = () => { unlockAudio(); speak = !speak; LS.s("ul_s", speak ? "1" : "0"); setSpk(); if (!speak) stopSay(); else toast("القراءة التلقائية للردود: مفعّلة"); };
+$("stopsay").onclick = stopSay;
+
+async function stt(blob, name) {
+  const fd = new FormData(); fd.append("file", blob, name); fd.append("lang", "ar");
+  const r = await fetch(GATEWAY + "/v1/stt", { method: "POST", headers: { "x-init-data": INIT }, body: fd });
+  const j = await r.json(); if (!r.ok) { if (j.quota) setQuota(j.quota); throw new Error(j.error || r.status); }
+  bump(); return j.text || "";
+}
+let rec = null, chunks = [];
+function micIcon(on) { $("mic").classList.toggle("rec", on); $("mic").innerHTML = I(on ? "square" : "mic"); ic(); }
+$("mic").onclick = async () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    rec = new MediaRecorder(st); chunks = [];
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = async () => {
+      st.getTracks().forEach((t) => t.stop()); micIcon(false);
+      const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }); if (blob.size < 1500) return;
+      $("inp").placeholder = "جاري تحويل الصوت...";
+      const ext = /mp4|aac/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
+      try { const t = await stt(blob, "v." + ext); $("inp").value = ($("inp").value + " " + t).trim(); $("inp").oninput(); $("inp").focus(); } catch (e) { toast("⚠️ " + e.message); }
+      $("inp").placeholder = "اسأل ULTRON...";
+    };
+    rec.start(); micIcon(true);
+  } catch (e) { toast("لم يُسمح بالميكروفون. استخدم ميكروفون كيبورد الهاتف."); }
+};
+
+// ---------- المحادثة ----------
+const msgsEl = $("msgs"), inp = $("inp"), cs = $("chatscroll");
+const scrollEnd = () => { cs.scrollTop = cs.scrollHeight; };
+const SUGG = [["lightbulb", "اشرح لي ببساطة "], ["file-text", "لخّص لي "], ["list-checks", "اختبرني بـ 5 أسئلة في "], ["git-compare", "قارن بين "]];
+function srcChip() {
+  const s = selDocs();
+  $("srcchip").innerHTML = s.length ? I("paperclip") + " <b>" + esc(s.length === 1 ? s[0].name : s.length + " مصادر") + "</b>" : '<span>بدون مصدر · أجيب من المراجع العامة</span>';
+  ic();
+}
+$("srcchip").onclick = () => go("files");
+function addMsg(role, text) {
+  const r = document.createElement("div"); r.className = "row " + (role === "user" ? "u" : "a");
+  if (role !== "user") r.innerHTML = '<svg class="av logo" viewBox="0 0 100 80"><use href="#mask"/></svg>';
+  const w = document.createElement("div"); w.className = "mw";
+  const m = document.createElement("div"); m.className = "m md"; m.innerHTML = role === "user" ? esc(text).replace(/\n/g, "<br>") : md(text);
+  w.appendChild(m); r.appendChild(w); msgsEl.appendChild(r); scrollEnd(); return { m, w };
+}
+function msgActs(o, text) {
+  const a = document.createElement("div"); a.className = "acts";
+  a.innerHTML = '<button data-a="c">' + I("copy") + "نسخ</button><button data-a=\"s\">" + I("volume-2") + "استمع</button><button data-a=\"p\">" + I("file-down") + "PDF</button><button data-a=\"n\">" + I("star") + "حفظ</button>";
+  a.onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.a === "c") { navigator.clipboard && navigator.clipboard.writeText(text); toast("تم النسخ"); }
+    if (b.dataset.a === "s") { unlockAudio(); say(text, true); }
+    if (b.dataset.a === "p") exportPdf("ULTRON", md(text));
+    if (b.dataset.a === "n") addNote(text);
+  };
+  o.w.appendChild(a); ic();
+}
+function render() {
+  msgsEl.innerHTML = "";
+  if (!hist.length) {
+    const n = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
+    msgsEl.innerHTML = '<div class="hero"><svg class="big logo" viewBox="0 0 100 80"><use href="#mask"/></svg><h2>PSEUDO ULTR<span>O</span>N</h2><p>YOUR AI STUDY COMPANION' + (n ? " · " + esc(n) : "") + '</p><div class="grid" id="gr"></div></div>';
+    selDocs().flatMap((d) => (d.guide ? d.guide.questions.slice(0, 2) : [])).slice(0, 4).forEach((t) => { const b = document.createElement("button"); b.innerHTML = I("help-circle") + esc(t.slice(0, 70)); b.onclick = () => { inp.value = t; inp.focus(); }; $("gr").appendChild(b); });
+    SUGG.forEach(([i, t]) => { const b = document.createElement("button"); b.innerHTML = I(i) + t.trim(); b.onclick = () => { inp.value = t; inp.focus(); }; $("gr").appendChild(b); });
+  }
+  hist.forEach((m) => { const o = addMsg(m.role, m.content); if (m.role === "assistant") msgActs(o, m.content); });
+  ic();
+}
+let renderT = 0;
+async function sendChat() {
+  unlockAudio();
+  if (busy) { ctl && ctl.abort(); return; }
+  const text = inp.value.trim(); if (!text) return;
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام (من البوت)");
+  inp.value = ""; inp.style.height = "auto";
+  if (!hist.length) msgsEl.innerHTML = "";
+  hist.push({ role: "user", content: text }); addMsg("user", text);
+  const o = addMsg("assistant", ""); o.m.innerHTML = '<div class="think"><i></i><i></i><i></i></div>'; let out = "";
+  busy = true; $("send").innerHTML = I("square"); ic(); ctl = new AbortController();
+  try {
+    const ds = selDocs(); let sys = (mode === "acad" ? ACAD : ULTRON) + RULES;
+    if (ds.length) { const ex = await retrieveH(ds, text, 9000, chatRange(text)); if (ex) sys += "\n\nSOURCE (" + ds.map((d) => d.name).join(", ") + "):\n" + ex; }
+    const msgs = [{ role: "system", content: sys }, ...hist.slice(-12)];
+    await ai({ messages: msgs, tier, signal: ctl.signal, max: 3500, temp: 0.5, onTok: (t) => { out = t; const n = Date.now(); if (n - renderT > 60) { renderT = n; o.m.innerHTML = md(strip(t) || "…"); scrollEnd(); } } });
+    out = verifyCites(strip(out), selDocs());
+    o.m.innerHTML = md(out);
+    if (!out) o.m.innerHTML = "⚠️ رد فارغ، أعد المحاولة.";
+    else { hist.push({ role: "assistant", content: out }); saveHist(); msgActs(o, out); say(out); }
+  } catch (e) {
+    if (e.name === "AbortError") { out = strip(out); if (out) { hist.push({ role: "assistant", content: out }); saveHist(); msgActs(o, out); } else o.m.closest(".row").remove(); }
+    else { o.m.innerHTML = "⚠️ " + esc(e.message || String(e)); hist.pop(); }
+  }
+  busy = false; $("send").innerHTML = I("send"); ic(); scrollEnd();
+}
+$("send").onclick = sendChat;
+inp.oninput = () => { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight, 120) + "px"; };
+$("clr").onclick = () => { if (!hist.length) return; hist = []; saveHist(); render(); stopSay(); };
+document.querySelectorAll("#tiers button").forEach((b) => (b.onclick = () => { tier = b.dataset.t; document.querySelectorAll("#tiers button").forEach((x) => x.classList.toggle("on", x === b)); }));
+function setMode() { document.querySelectorAll("#modeseg button").forEach((b) => b.classList.toggle("on", b.dataset.m === mode)); }
+document.querySelectorAll("#modeseg button").forEach((b) => (b.onclick = () => { mode = b.dataset.m; LS.s("ul_m", mode); setMode(); }));
+
+// ---------- PDF: قراءة + OCR ----------
+const CDN = { pdfjs: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", worker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", h2c: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", jspdf: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" };
+const loaded = {};
+function loadJs(u) { return (loaded[u] = loaded[u] || new Promise((res, rej) => { const s = document.createElement("script"); s.src = u; s.onload = res; s.onerror = () => { delete loaded[u]; rej(new Error("تعذّر تحميل المكتبة، تأكد من الإنترنت")); }; document.head.appendChild(s); })); }
+async function pdfLib() { await loadJs(CDN.pdfjs); pdfjsLib.GlobalWorkerOptions.workerSrc = CDN.worker; return pdfjsLib; }
+const MAX_FILES = 8;
+async function addFiles(files) {
+  for (const f of files) {
+    if (docs.length >= MAX_FILES) { toast("الحد الأقصى " + MAX_FILES + " ملفات، احذف ملفاً أولاً"); break; }
+    if (f.size > 60e6) { toast(f.name + ": أكبر من 60MB"); continue; }
+    const id = rid(), name = f.name.replace(/\.[^.]+$/, "").slice(0, 60);
+    const box = $("upl"); const prog = (t, p) => { if (box) box.innerHTML = '<div class="card">' + esc(t) + '<div class="prog"><i style="width:' + p + '%"></i></div></div>'; };
+    try {
+      let pages = [], kind = "txt";
+      if (/pdf$/i.test(f.type + f.name)) {
+        kind = "pdf"; const L = await pdfLib(); const pdf = await L.getDocument({ data: await f.arrayBuffer() }).promise;
+        const n = Math.min(pdf.numPages, 700);
+        for (let p = 1; p <= n; p++) {
+          const pg = await pdf.getPage(p); const tc = await pg.getTextContent();
+          pages.push(tc.items.map((x) => x.str).join(" ").replace(/\s+/g, " ").trim());
+          if (p % 5 === 0 || p === n) prog("قراءة " + name + " (" + p + "/" + n + ")", (p / n) * 100);
+        }
+        await blobPut(id, f);
+      } else if (/^image\//.test(f.type)) { kind = "img"; pages = [""]; await blobPut(id, f); }
+      else pages = virtualPages((await f.text()).replace(/\r/g, "").slice(0, 600000));
+      const d = { id, name, kind, pages, ts: Date.now() };
+      await dbPut(d); docs.unshift(d); ensureIndex([d]); if (!sel.includes(id)) { sel.push(id); saveSel(); }
+      const empty = pages.filter((t) => t.length < 30).length;
+      toast(empty && kind !== "txt" ? "تمت الإضافة · " + empty + " صفحة بلا نص، استخدم OCR" : "✅ تمت إضافة " + name);
+    } catch (e) { toast("⚠️ " + (e.message || e)); }
+    renderFiles(); srcChip();
+  }
+}
+$("fpick").onchange = (e) => { const f = [...e.target.files]; e.target.value = ""; addFiles(f); };
+async function pageImage(d, p) {
+  const rec = await blobGet(d.id); if (!rec) throw new Error("الملف الأصلي غير محفوظ");
+  if (d.kind === "img") return await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(rec.blob); });
+  const L = await pdfLib(); const pdf = await L.getDocument({ data: await rec.blob.arrayBuffer() }).promise; const pg = await pdf.getPage(p);
+  const v0 = pg.getViewport({ scale: 1 }), sc = Math.min(2, 1300 / v0.width), v = pg.getViewport({ scale: sc });
+  const c = document.createElement("canvas"); c.width = v.width; c.height = v.height; await pg.render({ canvasContext: c.getContext("2d"), viewport: v }).promise;
+  return c.toDataURL("image/jpeg", 0.8);
+}
+async function ocrDoc(d) {
+  const todo = []; d.pages.forEach((t, i) => { if (t.length < 30) todo.push(i + 1); });
+  if (!todo.length) return toast("لا توجد صفحات بلا نص");
+  const batch = todo.slice(0, 24), task = rid();
+  toast("OCR لـ " + batch.length + " صفحة…");
+  const box = $("upl"); let done = 0;
+  for (let i = 0; i < batch.length; i += 2) {
+    const grp = batch.slice(i, i + 2);
+    if (box) box.innerHTML = '<div class="card">OCR: ' + esc(d.name) + '<div class="prog"><i style="width:' + (done / batch.length) * 100 + '%"></i></div></div>';
+    try {
+      const parts = [{ type: "text", text: "Transcribe ALL text on each page image exactly (Arabic and English). For anatomy/medical figures also list every label and arrow target as 'LABEL -> structure'. Output one block per page starting with a line '=== PAGE n ===' using these page numbers in order: " + grp.join(", ") + ". No commentary." }];
+      for (const p of grp) parts.push({ type: "image_url", image_url: { url: await pageImage(d, p) } });
+      const out = await ai({ vision: true, task, tier: "smart", max: 4000, temp: 0.1, messages: [{ role: "user", content: parts }] });
+      const blocks = out.split(/=== PAGE (\d+) ===/); for (let k = 1; k < blocks.length; k += 2) { const pn = +blocks[k]; if (grp.includes(pn)) d.pages[pn - 1] = (blocks[k + 1] || "").trim(); }
+      if (grp.length === 1 && blocks.length === 1) d.pages[grp[0] - 1] = out.trim();
+    } catch (e) { toast("⚠️ OCR: " + (e.message || e)); break; }
+    done += grp.length;
+  }
+  await dbPut(d); ensureIndex([d]); renderFiles(); toast("✅ انتهى OCR (" + done + " صفحة)" + (todo.length > batch.length ? " · بقيت " + (todo.length - batch.length) + " صفحة، أعد الضغط" : ""));
+}
+function renderFiles() {
+  let h = '<div class="h">' + I("folder-open") + 'مصادري <span style="color:var(--mu);font-weight:400;font-size:11px">(تُحفظ على جهازك فقط)</span></div><button class="btn w" id="addf">' + I("upload") + ' إضافة ملف (PDF / صورة / نص)</button><div id="upl" style="margin-top:10px"></div>';
+  if (!docs.length) h += '<div class="empty">لا توجد ملفات بعد.<br>أضف محاضرتك وستجيب ULTRON منها مع رقم الصفحة،<br>وتعمل عليها أدوات التلخيص والاختبار والخرائط.</div>';
+  docs.forEach((d) => {
+    const chars = d.pages.reduce((a, t) => a + t.length, 0), empty = d.kind !== "txt" ? d.pages.filter((t) => t.length < 30).length : 0, on = sel.includes(d.id);
+    h += '<div class="card"><div class="doc ' + (on ? "sel" : "") + '" data-id="' + d.id + '"><div class="ck">' + I("check") + '</div><div class="nm"><b>' + esc(d.name) + "</b><small>" + d.pages.length + " صفحة · " + Math.round(chars / 1000) + "K حرف" + (empty ? " · " + empty + " بلا نص" : "") + '</small></div>' +
+      (empty ? '<button class="mini" data-ocr="' + d.id + '" title="OCR">' + I("scan-text") + "</button>" : "") + '<button class="mini" data-gd="' + d.id + '" title="دليل المصدر">' + I("sparkles") + '</button><button class="mini" data-del="' + d.id + '">' + I("trash-2") + "</button></div></div>";
+  });
+  if (docs.length > 1) h += '<div class="bar"><button class="btn g" id="allsel">تحديد الكل</button><button class="btn g" id="nonesel">إلغاء التحديد</button></div>';
+  $("filesbox").innerHTML = h; ic();
+  $("addf").onclick = () => $("fpick").click();
+  $("filesbox").querySelectorAll(".doc").forEach((el) => (el.onclick = (e) => {
+    const id = el.dataset.id;
+    if (e.target.closest("[data-del]")) { if (confirm("حذف الملف؟")) { dbDel(id); docs = docs.filter((x) => x.id !== id); sel = sel.filter((x) => x !== id); saveSel(); renderFiles(); srcChip(); } return; }
+    if (e.target.closest("[data-gd]")) { srcGuide(docs.find((x) => x.id === id)); return; }
+    if (e.target.closest("[data-ocr]")) { ocrDoc(docs.find((x) => x.id === id)); return; }
+    sel = sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]; saveSel(); renderFiles(); srcChip();
+  }));
+  if ($("allsel")) { $("allsel").onclick = () => { sel = docs.map((d) => d.id); saveSel(); renderFiles(); srcChip(); }; $("nonesel").onclick = () => { sel = []; saveSel(); renderFiles(); srcChip(); }; }
+}
+
+// ---------- صفحات افتراضية للنصوص الطويلة (ليتسنى الاستشهاد والتغطية صفحة صفحة) ----------
+function virtualPages(text, size = 2600) {
+  const out = []; let cur = "";
+  const push = (s) => { if (s.trim()) out.push(s.trim()); };
+  for (const line of String(text).replace(/\r/g, "").split("\n")) {
+    let l = line;
+    while (l.length > size) { let j = l.lastIndexOf(" ", size); if (j < size * 0.5) j = size; if (cur) { push(cur); cur = ""; } push(l.slice(0, j)); l = l.slice(j); }
+    if (cur.length + l.length + 1 > size) { push(cur); cur = ""; }
+    cur += (cur ? "\n" : "") + l;
+  }
+  push(cur); return out.length ? out : [""];
+}
+function normDoc(d) { if (d.kind === "txt" && d.pages.length === 1 && d.pages[0].length > 3400) { d.pages = virtualPages(d.pages[0]); return true; } return false; }
+
+// ---------- تطبيع + كلمات مميّزة ----------
+const norm4 = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064B-\u065F\u0640]/g, "");
+const STOPV = new Set("the and for are was were with that this from which what when where who how not has have into their there these those been also such than then them they will would can may more most other some only over under between within without through during each both after before about because while".split(" "));
+const toksOf = (s) => (norm4(s).match(/[\p{L}\p{N}]{4,}/gu) || []).filter((w) => !STOPV.has(w));
+const hashStr = (s) => { let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31 + c) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + s.length; };
+
+// ---------- فهرسة معنوية (Gemini embeddings عبر الـ Worker) تُخزَّن على جهازك ----------
+const EMB = {}, EMB_BUSY = {};
+let lastQ = { q: "", model: "", v: null };
+const docSig = (d) => d.pages.length + ":" + d.pages.reduce((a, t) => a + t.length, 0);
+function dChunks(d) {
+  const out = [];
+  d.pages.forEach((t, i) => { t = String(t || "").trim(); if (!t) return; for (let o = 0; o < t.length; o += 1100) out.push({ p: i + 1, t: t.slice(o, o + 1300) }); });
+  return out;
+}
+const b64i8 = (s) => { const b = atob(s), a = new Int8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = (b.charCodeAt(i) << 24) >> 24; return a; };
+async function embedCall(texts, query, model) {
+  const r = await fetch(GATEWAY + "/v1/embed", { method: "POST", headers: { "content-type": "application/json", "x-init-data": INIT }, body: JSON.stringify({ texts, query: !!query, model: model || undefined }) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "HTTP " + r.status);
+  return j;
+}
+async function loadEmb(d) {
+  if (EMB[d.id] && EMB[d.id].sig === docSig(d)) return EMB[d.id];
+  const rec = await blobGet("emb:" + d.id);
+  if (rec && rec.emb && rec.emb.sig === docSig(d)) return (EMB[d.id] = rec.emb);
+  return null;
+}
+async function indexDoc(d) {
+  if (!INIT || EMB_BUSY[d.id] || (await loadEmb(d))) return;
+  EMB_BUSY[d.id] = 1;
+  try {
+    const cs = dChunks(d).slice(0, 3000); if (!cs.length) return;
+    let model = null, dim = 0, all = null;
+    for (let i = 0; i < cs.length; i += 100) {
+      const j = await embedCall(cs.slice(i, i + 100).map((c) => c.t), false, model);
+      if (!model) { model = j.model; dim = j.dim; all = new Int8Array(cs.length * dim); }
+      j.vecs.forEach((v, k) => all.set(b64i8(v), (i + k) * dim));
+    }
+    const emb = { sig: docSig(d), model, dim, n: cs.length, vecs: all };
+    await idb("blobs", "readwrite", (s) => s.put({ id: "emb:" + d.id, emb }));
+    EMB[d.id] = emb; toast("🔎 تمت فهرسة «" + d.name.slice(0, 24) + "» للبحث الذكي");
+  } catch (e) { /* صامت: يستمر البحث بالكلمات */ } finally { delete EMB_BUSY[d.id]; }
+}
+const idxQ = []; let idxRun = false;
+function ensureIndex(list) { list.forEach((d) => { if (d.kind !== "img" && !idxQ.includes(d)) idxQ.push(d); }); runIdx(); }
+async function runIdx() { if (idxRun) return; idxRun = true; while (idxQ.length) await indexDoc(idxQ.shift()); idxRun = false; }
+
+// ---------- بحث هجين: كلمات + معنى (RRF) ----------
+async function retrieveH(docs, q, max = 9000, range) {
+  const multi = docs.length > 1, units = [];
+  for (const d of docs) { const cs = dChunks(d), em = await loadEmb(d); cs.forEach((c, i) => { if (range && !range.some((r) => c.p >= r[0] && c.p <= r[1])) return; units.push({ d, c, i, em }); }); }
+  if (!units.length) return "";
+  const ws = words(q), N = units.length, df = {};
+  ws.forEach((w) => { df[w] = units.filter((u) => u.c.t.toLowerCase().includes(w)).length || 1; });
+  const lex = units.map((u) => { const lt = u.c.t.toLowerCase(); let s = 0; for (const w of ws) { const n = lt.split(w).length - 1; if (n) s += (1 + Math.log(1 + n)) * Math.log(1 + N / df[w]); } return s; });
+  let sem = null; const withEm = units.filter((u) => u.em);
+  if (withEm.length && INIT && q.trim() && new Set(withEm.map((u) => u.em.model)).size === 1) {
+    try {
+      const model = withEm[0].em.model;
+      let qv = lastQ.q === q && lastQ.model === model ? lastQ.v : null;
+      if (!qv) { const j = await embedCall([q.slice(0, 1500)], true, model); qv = b64i8(j.vecs[0]); lastQ = { q, model, v: qv }; }
+      sem = units.map((u) => { if (!u.em) return -1; const dm = u.em.dim, o = u.i * dm; let s = 0, na = 0, nb = 0; for (let k = 0; k < dm; k++) { const a = qv[k] || 0, b = u.em.vecs[o + k]; s += a * b; na += a * a; nb += b * b; } return s / (Math.sqrt(na * nb) || 1); });
+    } catch (e) { sem = null; }
+  }
+  const rankOf = (arr) => { const r = new Array(arr.length); arr.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]).forEach(([i], k) => { r[i] = k; }); return r; };
+  const rl = rankOf(lex), rs = sem ? rankOf(sem) : null;
+  const score = units.map((u, i) => (lex[i] > 0 ? 1 / (60 + rl[i]) : 0) + (rs && sem[i] > 0 ? 1.3 / (60 + rs[i]) : 0));
+  let pick = units.map((u, i) => [i, score[i]]).filter((a) => a[1] > 0).sort((a, b) => b[1] - a[1]);
+  if (!pick.length) pick = units.map((u, i) => [i, 0]);
+  let tot = 0; const keep = [];
+  for (const [i] of pick) { if (tot + units[i].c.t.length > max) break; keep.push(i); tot += units[i].c.t.length; }
+  keep.sort((a, b) => a - b);
+  return keep.map((i) => (multi ? "(" + units[i].d.name + ") " : "") + "[p." + units[i].c.p + "] " + units[i].c.t).join("\n---\n");
+}
+
+// ---------- تحقق من الاستشهادات: كل [p.N] يُفحص مقابل نص الصفحة نفسها ----------
+function verifyCites(text, ds) {
+  if (!ds || !ds.length || !/\[p\.?\s?\d+\]/i.test(text)) return text;
+  const pg = {}; ds.forEach((d) => d.pages.forEach((t, i) => { pg[i + 1] = (pg[i + 1] || "") + " " + norm4(t); }));
+  return text.split("\n").map((line) => {
+    if (!/\[p\.?\s?\d+\]/i.test(line)) return line;
+    const whole = [...new Set(toksOf(line.replace(/\[p\.?\s?\d+\]/gi, " ")))]; let prev = 0;
+    return line.replace(/\[p\.?\s?(\d+)\]/gi, (m, n, off) => {
+      const seg = line.slice(prev, off); prev = off + m.length;
+      let W = [...new Set(toksOf(seg.replace(/\[p\.?\s?\d+\]/gi, " ")))]; if (W.length < 2) W = whole;
+      const P = pg[n]; if (!P) return "[p." + n + "?]";
+      if (W.length < 2) return m;
+      const hit = W.filter((w) => P.includes(w.slice(0, Math.max(4, w.length - 2)))).length;
+      return hit >= Math.min(2, Math.ceil(W.length * 0.25)) ? m : "[p." + n + "?]";
+    });
+  }).join("\n");
+}
+
+// ---------- ملاحظاتي (مثل Notes في NotebookLM) ----------
+let notes = []; try { notes = JSON.parse(LS.g("ul_n", "[]")); } catch (e) {}
+const saveNotes = () => LS.s("ul_n", JSON.stringify(notes.slice(0, 200)));
+function addNote(t) { notes.unshift({ id: rid(), t: String(t), ts: Date.now() }); saveNotes(); buzz(); toast("★ حُفظت في ملاحظاتي"); }
+function openNotes() {
+  let h = '<div class="h">' + I("star") + "ملاحظاتي <span class=\"mu\">" + notes.length + "</span></div>";
+  if (!notes.length) h += '<div class="empty">لا ملاحظات بعد.<br>اضغط «حفظ» تحت أي رد أو نتيجة أداة لتجمعها هنا.</div>';
+  else h += '<div class="bar"><button class="btn" id="nall">' + I("file-down") + " تصدير الكل PDF</button></div>" + notes.map((n) => '<div class="card"><div class="md" dir="auto">' + md(n.t) + '</div><div class="bar" style="margin:8px 0 0"><button class="btn g" data-nc="' + n.id + '">' + I("copy") + ' نسخ</button><button class="btn g" data-nd="' + n.id + '">' + I("trash-2") + "</button></div></div>").join("");
+  openSheet(h);
+  $("sheet").querySelectorAll("[data-nc]").forEach((b) => (b.onclick = () => { const n = notes.find((x) => x.id === b.dataset.nc); navigator.clipboard && navigator.clipboard.writeText(n.t); toast("تم النسخ"); }));
+  $("sheet").querySelectorAll("[data-nd]").forEach((b) => (b.onclick = () => { notes = notes.filter((x) => x.id !== b.dataset.nd); saveNotes(); openNotes(); }));
+  if ($("nall")) $("nall").onclick = () => { closeSheet(); exportPdf("ملاحظاتي", notes.map((n) => "<div>" + md(n.t) + "</div><hr>").join("")); };
+}
+
+// ---------- PDF: تصدير بهوية Pseudoscience ----------
+const MASK_D = "M22 4 46 28 44 38 26 16Z M78 4 54 28 56 38 74 16Z M12 26C24 30 32 40 38 52H43V48H47V44H53V48H57V52H62C68 40 76 30 88 26L70 72 62 62 58 70H42L38 62 30 72Z";
+const maskSvg = (w, h, fill) => '<svg viewBox="0 0 100 80" width="' + w + '" height="' + h + '" fill="' + fill + '"><path d="' + MASK_D + '"/></svg>';
+function explode(root) {
+  const out = [];
+  [...root.children].forEach((el) => {
+    if (el.tagName === "UL" || el.tagName === "OL") { [...el.children].forEach((li, i) => { const l = document.createElement(el.tagName); if (el.tagName === "OL") l.start = (+el.getAttribute("start") || 1) + i; l.appendChild(li.cloneNode(true)); out.push(l); }); }
+    else if (el.classList.contains("tw") || el.tagName === "TABLE") {
+      const t = el.tagName === "TABLE" ? el : el.querySelector("table"); const rows = [...t.rows];
+      rows.slice(1).forEach((r) => { const n = document.createElement("table"); n.appendChild(rows[0].cloneNode(true)); n.appendChild(r.cloneNode(true)); out.push(n); });
+    } else if (el.classList.contains("md") || el.classList.contains("card") || el.classList.contains("mm")) out.push(...explode(el));
+    else out.push(el.cloneNode(true));
+  });
+  return out;
+}
+async function sendBlob(blob, name, caption) {
+  const fd = new FormData(); fd.append("file", blob, name); fd.append("name", name); fd.append("caption", caption);
+  const r = await fetch(GATEWAY + "/v1/sendfile", { method: "POST", headers: { "x-init-data": INIT }, body: fd });
+  if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) {} throw new Error(j.error || "فشل الإرسال"); }
+  buzz(); toast("✅ أُرسل إلى محادثتك مع البوت");
+}
+const fileName = (t, ext) => (String(t).replace(/[^\w\u0600-\u06FF ]/g, "").trim().slice(0, 40) || "ULTRON") + "." + ext;
+async function exportPdf(title, html) {
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+  toast("جاري إنشاء PDF…");
+  try {
+    await Promise.all([loadJs(CDN.h2c), loadJs(CDN.jspdf)]); try { await document.fonts.ready; } catch (e) {}
+    const probe = document.createElement("div"); probe.innerHTML = html; const rtl = isAr(probe.textContent + " " + title);
+    const root = $("pdfroot"); root.innerHTML = "";
+    const tmp = document.createElement("div"); tmp.innerHTML = "<h1>" + esc(title) + "</h1>" + html; root.appendChild(tmp);
+    const blocks = explode(tmp); root.innerHTML = "";
+    const stage = document.createElement("div"); stage.className = "bd"; stage.dir = rtl ? "rtl" : "ltr"; stage.style.cssText = "visibility:hidden;height:auto;overflow:visible;top:0"; root.appendChild(stage);
+    const LIM = 940, pages = []; let curP = [], h = 0;
+    for (const b of blocks) {
+      stage.innerHTML = ""; stage.appendChild(b.cloneNode(true));
+      const bh = stage.firstChild.getBoundingClientRect().height + (/^H\d$/.test(b.tagName) ? 18 : 9);
+      if (h + bh > LIM && curP.length) { const keep = /^H\d$/.test(curP[curP.length - 1].tagName) ? [curP.pop()] : []; pages.push(curP); curP = keep; h = keep.length ? 40 : 0; }
+      curP.push(b); h += bh;
+    }
+    if (curP.length) pages.push(curP);
+    root.innerHTML = "";
+    const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: "pt", format: "a4", compress: true }), W = pdf.internal.pageSize.getWidth(), Hh = pdf.internal.pageSize.getHeight();
+    pdf.setProperties({ title, author: "ULTRON · Pseudoscience", creator: "ULTRON" });
+    const date = new Date().toLocaleDateString("en-GB");
+    for (let i = 0; i < pages.length; i++) {
+      const pg = document.createElement("div"); pg.className = "pg2";
+      pg.innerHTML = '<div class="wm">' + maskSvg(400, 320, "#b3121f") + '</div><div class="hd">' + maskSvg(34, 27, "#ff3b4d") + '<div><b>ULTRON</b><small>PSEUDOSCIENCE</small></div><span dir="auto">' + esc(title) + '</span></div><div class="ln"></div>';
+      const bd = document.createElement("div"); bd.className = "bd"; bd.dir = rtl ? "rtl" : "ltr"; pages[i].forEach((b) => bd.appendChild(b)); pg.appendChild(bd);
+      pg.insertAdjacentHTML("beforeend", '<div class="ft"><span>ULTRON · Pseudoscience</span><span>' + date + "</span><span>" + (i + 1) + " / " + pages.length + "</span></div>");
+      root.innerHTML = ""; root.appendChild(pg);
+      const cv = await html2canvas(pg, { scale: 2.2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+      if (i) pdf.addPage(); pdf.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, W, Hh, undefined, "FAST");
+      toast("جاري إنشاء PDF… " + (i + 1) + "/" + pages.length);
+    }
+    root.innerHTML = "";
+    await sendBlob(pdf.output("blob"), fileName(title, "pdf"), "📄 " + title);
+  } catch (e) { toast("⚠ " + (e.message || e)); }
+}
+
+// ---------- الخريطة الذهنية: رسم احترافي على Canvas (يدعم العربية RTL) ----------
+const MM_PAL = ["#d94040", "#2680d9", "#1a9e66", "#e68c1a", "#8c4dcc", "#0099a6", "#cc4d8c", "#738026"];
+function normTree(x, depth) {
+  depth = depth || 0; if (typeof x === "string") x = { t: x };
+  if (!x || typeof x !== "object") return null;
+  const t = String(x.t ?? x.title ?? x.name ?? x.text ?? "").replace(/\s+/g, " ").trim();
+  let k = x.c ?? x.children ?? x.kids ?? x.nodes ?? []; if (!Array.isArray(k)) k = [];
+  const c = depth >= 3 ? [] : k.map((y) => normTree(y, depth + 1)).filter(Boolean);
+  return t ? { t: t.slice(0, 140), c } : null;
+}
+function rrect(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+async function drawMap(root, o) {
+  o = o || {}; const rtl = !!o.rtl;
+  try { await Promise.all([document.fonts.load("800 20px Cairo"), document.fonts.load("700 16px Cairo"), document.fonts.load("600 14px Cairo"), document.fonts.load("900 14px Orbitron")]); } catch (e) {}
+  const FF = "Cairo, Tahoma, system-ui, sans-serif";
+  const ST = [{ f: "800 21px " + FF, lh: 29, mw: 320, px: 22, py: 13 }, { f: "700 16px " + FF, lh: 23, mw: 250, px: 15, py: 9 }, { f: "600 14px " + FF, lh: 21, mw: 280, px: 12, py: 7 }, { f: "500 13px " + FF, lh: 19, mw: 300, px: 10, py: 5 }];
+  const GX = 66, GY = 9, MX = 44, HEAD = 60, FOOT = 46;
+  const mc = document.createElement("canvas").getContext("2d"); mc.direction = rtl ? "rtl" : "ltr";
+  const wrap = (text, st) => { mc.font = st.f; const lines = []; let cur = ""; for (const w of text.split(" ")) { const t = cur ? cur + " " + w : w; if (cur && mc.measureText(t).width > st.mw - 2 * st.px) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; };
+  const build = (n, d, ci) => { const st = ST[Math.min(d, 3)], lines = wrap(n.t, st); mc.font = st.f; const w = Math.ceil(Math.max(...lines.map((l) => mc.measureText(l).width)) + 2 * st.px), h = lines.length * st.lh + 2 * st.py; return { d, ci, st, lines, w, h, x: 0, y: 0, kids: (n.c || []).map((k, i) => build(k, d + 1, d === 0 ? i % MM_PAL.length : ci)) }; };
+  const R = build(root, 0, 0), mw = [];
+  (function scan(l) { mw[l.d] = Math.max(mw[l.d] || 0, l.w); l.kids.forEach(scan); })(R);
+  const xs = []; let acc = MX; mw.forEach((w, d) => { xs[d] = acc; acc += w + GX; });
+  const bodyW = acc - GX + MX, W = Math.max(bodyW, 760), dx = (W - bodyW) / 2;
+  let cur = HEAD + 34;
+  (function lay(l) {
+    l.x = xs[l.d]; const start = cur;
+    if (!l.kids.length) { l.y = cur + l.h / 2; cur += l.h + GY; }
+    else { l.kids.forEach(lay); l.y = Math.max((l.kids[0].y + l.kids[l.kids.length - 1].y) / 2, start + l.h / 2); cur = Math.max(cur, l.y + l.h / 2 + GY); }
+    if (l.d === 1) cur += 12;
+  })(R);
+  const H = Math.ceil(cur + FOOT), S = Math.max(0.6, Math.min(3, 4400 / W, Math.sqrt(12e6 / (W * H))));
+  const cv = document.createElement("canvas"); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+  const c = cv.getContext("2d"); c.scale(S, S); c.direction = rtl ? "rtl" : "ltr"; c.textBaseline = "middle"; c.textAlign = "center";
+  c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+  const logo = (x, y, sc, fill, a) => { c.save(); c.globalAlpha = a || 1; c.translate(x, y); c.scale(sc, sc); c.fillStyle = fill; c.fill(new Path2D(MASK_D)); c.restore(); };
+  logo(W / 2 - 200, H / 2 - 160, 4, "#b3121f", 0.035);
+  const gr = c.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, "#0d070b"); gr.addColorStop(0.68, "#3a0a12"); gr.addColorStop(1, "#b3121f");
+  c.fillStyle = gr; c.fillRect(0, 0, W, HEAD - 3); c.fillStyle = "#b3121f"; c.fillRect(0, HEAD - 3, W, 3);
+  logo(MX - 10, 13, 0.34, "#ff3b4d"); c.textAlign = "left"; c.fillStyle = "#fff"; c.font = "900 15px Orbitron, " + FF; c.direction = "ltr"; c.fillText("ULTRON", MX + 32, 22);
+  c.fillStyle = "#ec9aa3"; c.font = "700 8px Orbitron, " + FF; c.fillText("P S E U D O S C I E N C E", MX + 32, 38);
+  c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "700 12px " + FF; c.fillText((rtl ? "خريطة ذهنية" : "MIND MAP") + "  ·  " + new Date().toLocaleDateString("en-GB"), W - MX, 29);
+  c.direction = rtl ? "rtl" : "ltr"; c.textAlign = "center";
+  const L = (l) => rtl ? W - dx - l.x - l.w : l.x + dx, col = (l) => MM_PAL[l.ci % MM_PAL.length], sg = rtl ? -1 : 1;
+  (function edges(l) {
+    for (const k of l.kids) {
+      const x1 = rtl ? L(l) : L(l) + l.w, x2 = rtl ? L(k) + k.w : L(k);
+      c.beginPath(); c.moveTo(x1, l.y); c.bezierCurveTo(x1 + sg * GX / 2, l.y, x2 - sg * GX / 2, k.y, x2, k.y);
+      c.strokeStyle = col(k); c.lineWidth = k.d === 1 ? 3.4 : k.d === 2 ? 2 : 1.4; c.lineCap = "round"; c.globalAlpha = k.d === 1 ? 1 : 0.8; c.stroke(); c.globalAlpha = 1; edges(k);
+    }
+  })(R);
+  (function nodes(l) {
+    const x = L(l), y = l.y - l.h / 2, cl = l.d === 0 ? "#b3121f" : col(l);
+    c.save();
+    if (l.d <= 1) { c.shadowColor = "rgba(0,0,0,.22)"; c.shadowBlur = 10; c.shadowOffsetY = 3; }
+    rrect(c, x, y, l.w, l.h, l.d === 0 ? l.h / 2 : l.d === 1 ? 14 : 10);
+    c.fillStyle = l.d === 0 ? "#14070d" : l.d === 1 ? cl : l.d === 2 ? cl + "1f" : cl + "0e"; c.fill(); c.restore();
+    if (l.d !== 1) { rrect(c, x, y, l.w, l.h, l.d === 0 ? l.h / 2 : 10); c.strokeStyle = cl; c.lineWidth = l.d === 0 ? 3 : l.d === 2 ? 1.6 : 1; c.stroke(); }
+    c.fillStyle = l.d <= 1 ? "#ffffff" : "#1a1216"; c.font = l.st.f;
+    l.lines.forEach((t, i) => c.fillText(t, x + l.w / 2, y + l.st.py + l.st.lh * (i + 0.5) + 1));
+    l.kids.forEach(nodes);
+  })(R);
+  c.fillStyle = "#e3d6da"; c.fillRect(MX, H - FOOT + 12, W - 2 * MX, 1);
+  c.font = "600 10px " + FF; c.fillStyle = "#8a7a80"; c.direction = "ltr"; c.textAlign = "left"; c.fillText("ULTRON | Pseudoscience", MX, H - 14);
+  c.textAlign = "right"; c.fillText((o.source ? o.source + "   ·   " : "") + new Date().toLocaleDateString("en-GB"), W - MX, H - 14);
+  return { cv, W, H, S };
+}
+function outline(n, d) { d = d || 0; return "  ".repeat(d) + "- " + n.t + "\n" + (n.c || []).map((k) => outline(k, d + 1)).join(""); }
+async function mapPdf(m, title) {
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+  toast("جاري إنشاء PDF…");
+  try {
+    await loadJs(CDN.jspdf); const { jsPDF } = window.jspdf;
+    const k = Math.max(1, 842 / (m.W * 0.75)), pw = m.W * 0.75 * k, ph = m.H * 0.75 * k;
+    const pdf = new jsPDF({ unit: "pt", format: [pw, ph], orientation: pw >= ph ? "l" : "p", compress: true });
+    pdf.setProperties({ title, author: "ULTRON · Pseudoscience", creator: "ULTRON" });
+    pdf.addImage(m.cv.toDataURL("image/png"), "PNG", 0, 0, pw, ph, undefined, "FAST");
+    await sendBlob(pdf.output("blob"), fileName(title, "pdf"), "🧠 " + title);
+  } catch (e) { toast("⚠ " + (e.message || e)); }
+}
+
+// ---------- الأدوات ----------
+const TOOLS = [
+  ["summary", "file-text", "ملخص", "عالي الفائدة بلغة مصدرك"],
+  ["mindmap", "network", "خريطة ذهنية", "احترافية + PDF بهوية Pseudoscience"],
+  ["compare", "git-compare", "جدول مقارنة", "أخطر الالتباسات في جدول واحد"],
+  ["flash", "layers", "فلاش كاردز", "بطاقات تُقلب + مراجعة SM-2"],
+  ["quiz", "list-checks", "اختبار MCQ", "من مصدرك فقط أو من الموضوع"],
+  ["guide", "book-open-check", "دليل دراسة", "مفاهيم + مسرد + أسئلة بإجاباتها"],
+  ["glossary", "book-a", "مسرد المصطلحات", "كل مصطلح في المصدر بتعريفه"],
+  ["photo", "camera", "حل من صورة", "صوّر سؤالاً أو صفحة واحصل على الحل"],
+  ["audio", "headphones", "تفريغ محاضرة", "صوت إلى نص ثم يصبح مصدراً"],
+];
+function renderTools() {
+  $("toolsbox").innerHTML = '<div class="h">' + I("wand-sparkles") + 'الأدوات <span class="mu">الرصيد يُحسب بحجم العمل الفعلي</span></div><div id="srcline" class="card" style="font-size:12.5px"></div><div class="grid" id="tg"></div>';
+  const s = selDocs();
+  $("srcline").innerHTML = s.length ? I("paperclip") + " المصدر: <b>" + esc(s.map((d) => d.name).join("، ")) + "</b>" : I("info") + " لم تحدد مصدراً: ستعمل الأدوات من الموضوع الذي تكتبه. حدد ملفاً من «مصادري» للعمل عليه.";
+  TOOLS.forEach(([k, i, t, sub]) => { const b = document.createElement("button"); b.className = "tool"; b.innerHTML = I(i) + "<span>" + t + "</span><small>" + sub + "</small>"; b.onclick = () => openTool(k); $("tg").appendChild(b); });
+  ic();
+}
+let opt = {};
+function chipsHtml(name, items, def) { return '<div class="chips" data-n="' + name + '">' + items.map(([v, t]) => '<button data-v="' + v + '" class="' + (String(v) === String(def) ? "on" : "") + '">' + t + "</button>").join("") + "</div>"; }
+const LANGS = [["auto", "لغة المصدر"], ["ar", "العربية"], ["en", "English"]];
+function readOpts() { return { ...opt, pages: $("rg") ? $("rg").value.trim() : "", topic: $("tp") ? $("tp").value.trim() : "", prompt: $("px") ? $("px").value.trim() : "", doc: $("dc") ? $("dc").value : "all" }; }
+function scope(o) {
+  let ds = selDocs(); if (o.doc && o.doc !== "all") ds = ds.filter((d) => d.id === o.doc);
+  const range = parseRange(o.pages), topic = o.topic || "";
+  const slang = srcLang(ds, range, topic || o.prompt);
+  const lang = o.lang && o.lang !== "auto" ? o.lang : slang;
+  return { ds, range, topic, lang, slang, full: ds.length > 0 && !topic, fast: o.cov === "fast", dens: o.dens || "m", extra: o.prompt ? "\n\nUSER INSTRUCTIONS (follow them; they never override accuracy or the output language rule): " + o.prompt : "" };
+}
+const CH = 9000, OUTTOK = { summary: 3500, mindmap: 2400, compare: 2500, guide: 4000 };
+const DENS = { flash: { l: 4, m: 8, h: 14 }, quiz: { l: 3, m: 5, h: 8 }, glossary: { l: 6, m: 6, h: 6 } };
+const scopeChars = (sc) => pagesOf(sc.ds, sc.range).reduce((a, x) => a + x.t.length, 0);
+function scopeInfo(o) { const sc = scope(o); if (!sc.full) return ""; const pg = pagesOf(sc.ds, sc.range).length, ch = Math.max(1, Math.ceil(scopeChars(sc) / (CH * 0.9))); return pg + " صفحة · ≈" + (sc.fast ? Math.min(8, ch) : ch) + " جزء"; }
+function estimate(k, o) {
+  const sc = scope(o), n = o.n || 20;
+  if (!sc.full) { const inc = sc.ds.length ? 13000 : 0, out = k === "flash" ? Math.min(n, 60) * 70 + 300 : k === "quiz" ? Math.min(n, 60) * 200 + 300 : k === "glossary" ? 2000 : OUTTOK[k] || 2500; return Math.max(0.1, Math.round(((inc / 2.5 + out) / PERC) * 10) / 10); }
+  let chars = scopeChars(sc); if (sc.fast) chars = Math.min(chars, 8 * CH);
+  const ch = Math.max(1, Math.ceil(chars / (CH * 0.9))), inT = chars / 2.5; let tok;
+  if (DENS[k]) tok = inT + ch * DENS[k][sc.dens] * (k === "quiz" ? 200 : k === "flash" ? 70 : 50) + ch * 200;
+  else { const nt = (chars * 0.35) / 2.5; tok = inT + nt * 2.9 + ch * 150; }
+  return Math.max(0.1, Math.round((tok / PERC) * 10) / 10);
+}
+function openTool(k) {
+  if (k === "photo") return $("ipick").click();
+  if (k === "audio") return $("apick").click();
+  const t = TOOLS.find((x) => x[0] === k), sd = selDocs(), hasSrc = sd.length > 0;
+  opt = { len: "d", n: k === "quiz" ? 10 : 20, lang: LS.g("ul_lang", "auto"), cov: "full", dens: "m" };
+  const ph = k === "compare" ? "مثال: median nerve vs ulnar nerve" : "مثال: brachial plexus";
+  let h = '<div class="h">' + I(t[1]) + t[2] + "</div>";
+  if (hasSrc) {
+    if (sd.length > 1) h += '<label>المصدر</label><select id="dc"><option value="all">كل المصادر المحددة (' + sd.length + ")</option>" + sd.map((d) => '<option value="' + d.id + '">' + esc(d.name) + " (" + d.pages.length + " ص)</option>").join("") + "</select>";
+    h += '<label>أرقام الصفحات <span class="mu">(اختياري · فارغ = كامل المصدر)</span></label><input type="text" id="rg" placeholder="مثال: 5-12, 20, 30-35">';
+    h += '<label>عنوان أو موضوع داخل المصدر <span class="mu">(اختياري · يحوّل العمل لبحث مركّز بدل المصدر كاملاً)</span></label><input type="text" id="tp" placeholder="' + ph + '">';
+    h += "<label>التغطية <span class=\"mu\">(عند عدم تحديد موضوع)</span></label>" + chipsHtml("cov", [["full", "شامل · كل صفحة"], ["fast", "سريع · عيّنات"]], "full");
+  } else h += '<label>الموضوع (مطلوب)</label><input type="text" id="tp" placeholder="' + ph + '">';
+  h += '<label>برومبت خاص / تعليمات إضافية <span class="mu">(اختياري)</span></label><textarea id="px" rows="2" placeholder="مثال: ركّز على الأدوية · اجعل الأسئلة سريرية · اشرح كأني في السنة الأولى"></textarea>';
+  if (k === "summary") h += "<label>الطول</label>" + chipsHtml("len", [["s", "مختصر"], ["d", "مفصّل"]], "d");
+  if (k === "quiz") h += "<label>عدد الأسئلة <span class=\"mu\">(لموضوع محدد أو بلا مصدر)</span></label>" + chipsHtml("n", [[5, "5"], [10, "10"], [20, "20"], [30, "30"], [50, "50"]], 10);
+  if (k === "flash") h += "<label>عدد البطاقات <span class=\"mu\">(لموضوع محدد أو بلا مصدر)</span></label>" + chipsHtml("n", [[10, "10"], [20, "20"], [30, "30"], [40, "40"], [60, "60"]], 20);
+  if (hasSrc && (k === "quiz" || k === "flash")) h += "<label>الكثافة لكل جزء من المصدر الكامل</label>" + chipsHtml("dens", [["l", "قليلة"], ["m", "متوسطة"], ["h", "عالية"]], "m");
+  h += "<label>لغة الناتج</label>" + chipsHtml("lang", LANGS, opt.lang);
+  h += '<div class="est" id="est"></div><button class="btn w" id="go">' + I("sparkles") + " ابدأ</button>";
+  openSheet(h);
+  const upd = () => { const o = readOpts(), inf = scopeInfo(o); $("est").innerHTML = I("gauge") + "<span>" + (inf ? inf + " · " : "") + "التكلفة القصوى ≈ <b>" + fmtC(estimate(k, o)) + " نقطة</b> (الأجزاء المخزّنة مسبقاً مجانية)" + (leftNow() !== null && leftNow() !== Infinity ? " · المتبقي <b>" + fmtC(leftNow()) + "</b>" : "") + "</span>"; ic(); };
+  document.querySelectorAll("#sheet .chips").forEach((c) => (c.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; opt[c.dataset.n] = isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v; c.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); upd(); }));
+  ["rg", "tp", "dc"].forEach((id) => { if ($(id)) { $(id).oninput = upd; $(id).onchange = upd; } }); upd();
+  $("go").onclick = async () => {
+    const o = readOpts(), sc = scope(o);
+    if (!hasSrc && !o.topic) return toast("اكتب الموضوع أو حدد مصدراً من «مصادري»");
+    if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+    if (hasSrc && o.pages && !parseRange(o.pages)) return toast("اكتب أرقام الصفحات هكذا: 5-12, 20");
+    if (hasSrc && o.pages && !pagesOf(sc.ds, sc.range).length) return toast("لا توجد صفحات نصية ضمن هذا النطاق (عدد الصفحات " + Math.max(...sc.ds.map((d) => d.pages.length)) + ")");
+    const left = leftNow(), est = estimate(k, o);
+    if (left !== null && left !== Infinity) { if (left < 0.05) return toast("انتهى رصيدك اليومي ⏳ يتجدد منتصف الليل"); if (est > left && !confirm("رصيدك المتبقي " + fmtC(left) + " نقطة والتكلفة القصوى ≈ " + fmtC(est) + ". ما اكتمل يُحفظ ويمكنك إكمال الباقي لاحقاً. المتابعة؟")) return; }
+    closeSheet(); openRes(t[2], '<div class="empty"><div class="think" style="justify-content:center"><i></i><i></i><i></i></div>ULTRON يعمل على طلبك…<br><small id="stp"></small></div>');
+    try { await RUN[k](sc, o); } catch (e) { $("resb").innerHTML = '<div class="empty">⚠ ' + esc(e.message || String(e)) + '</div><div class="bar"><button class="btn w" onclick="$(\'res\').classList.remove(\'on\')">رجوع</button></div>'; }
+  };
+}
+const step = (t) => { const e = $("stp"); if (e) e.textContent = t; };
+function barHtml(extra) { return '<div class="bar">' + (extra || "") + '<button class="btn g" id="rcopy">' + I("copy") + ' نسخ</button><button class="btn g" id="rnote">' + I("star") + ' حفظ</button><button class="btn g" id="rspk">' + I("volume-2") + ' استماع</button><button class="btn" id="rpdf">' + I("file-down") + " PDF</button></div>"; }
+function wireBar(title, html, text, pdfFn) {
+  $("rpdf").onclick = pdfFn || (() => exportPdf(title, html));
+  $("rcopy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text); toast("تم النسخ"); };
+  $("rnote").onclick = () => addNote("**" + title + "**\n\n" + text);
+  $("rspk").onclick = () => { unlockAudio(); say(text.length > 20 ? text : $("resb").innerText, true); }; ic();
+}
+const noText = () => new Error("المصدر بلا نص ضمن هذا النطاق. جرّب نطاقاً آخر أو استخدم OCR من «مصادري».");
+const nameOf = (sc) => sc.topic || (sc.ds[0] && sc.ds[0].name) || "";
+async function pmap(arr, n, fn) { const out = []; let i = 0; await Promise.all(Array.from({ length: Math.min(n, arr.length) }, async () => { while (i < arr.length) { const k = i++; out[k] = await fn(arr[k], k); } })); return out; }
+
+// ================= محرك التغطية الكاملة =================
+// 1) تقسيم المصدر كله بلا تخطٍّ  2) استخراج كل المعلومات من كل جزء  3) تدقيق آلي: كل صفحة مذكورة + مصطلحاتها المميّزة موجودة
+// 4) إصلاح ما نقص تلقائياً  5) كتابة الناتج من كل الملاحظات (لا دمج مُفقِد)  6) تقرير تغطية صريح
+const pgFmt = (x) => "[p." + x.p + "] " + x.t;
+function chunkScope(sc, size = CH) {
+  const out = [], multi = sc.ds.length > 1;
+  for (const d of sc.ds) {
+    const items = [];
+    for (const x of pagesOf([d], sc.range)) {
+      const t = x.t;
+      if (t.length <= size) items.push({ p: x.p, t });
+      else for (let i = 0; i < t.length;) { let j = Math.min(t.length, i + size); if (j < t.length) { const k = t.lastIndexOf(" ", j); if (k > i + size * 0.6) j = k; } items.push({ p: x.p, t: t.slice(i, j) }); i = j; }
+    }
+    let cur = null;
+    for (const x of items) {
+      const len = pgFmt(x).length + 2;
+      if (!cur || cur.len + len > size) { cur = { d: d.name, items: [], len: 0, pages: [] }; out.push(cur); }
+      cur.items.push(x); cur.len += len; if (!cur.pages.includes(x.p)) cur.pages.push(x.p);
+    }
+  }
+  out.forEach((c, i) => { c.i = i; c.text = (multi ? "### " + c.d + "\n" : "") + c.items.map(pgFmt).join("\n\n"); });
+  return out;
+}
+function attachTerms(chunks) {
+  const pk = {}; chunks.forEach((c) => c.items.forEach((x) => { const k = c.d + "#" + x.p; (pk[k] = pk[k] || new Set()); toksOf(x.t).forEach((w) => pk[k].add(w)); }));
+  const keys = Object.keys(pk), df = {}; keys.forEach((k) => pk[k].forEach((w) => { df[w] = (df[w] || 0) + 1; }));
+  const lim = Math.max(2, keys.length * 0.35);
+  chunks.forEach((c) => { c.kt = {}; c.pages.forEach((p) => { c.kt[p] = [...(pk[c.d + "#" + p] || [])].filter((w) => df[w] <= lim).sort((a, b) => df[a] - df[b] || b.length - a.length).slice(0, 12); }); });
+}
+const citedSet = (n) => new Set([...String(n).matchAll(/p\.?\s?(\d+)/gi)].map((m) => +m[1]));
+function termHit(c, p, nl) { const kt = c.kt[p] || []; if (!kt.length) return 1; return kt.filter((w) => nl.includes(w.slice(0, Math.max(4, w.length - 2)))).length / kt.length; }
+function checkNotes(c, notes) {
+  const cited = citedSet(notes), nl = norm4(notes), bad = [];
+  for (const p of c.pages) { if (!cited.has(p)) { bad.push(p); continue; } if ((c.kt[p] || []).length >= 6 && termHit(c, p, nl) < 0.4) bad.push(p); }
+  return bad;
+}
+const NOTES_P = "Extract EVERY exam-relevant fact from the SOURCE part below as compact bullet notes. ZERO omissions: every definition, term, number, value, list item, classification, criterion, mechanism, cause, drug, dose, structure, relation and clinical point. One bullet per fact; end each bullet with its page marker [p.N] copied from the nearest preceding page marker. Every page marker in the SOURCE must appear at least once in your notes (write '[p.N] (no content)' for a page without content). Use ONLY the SOURCE, no outside knowledge. Keep the source language and keep medical terms in English.";
+const MEMO = new Map();
+async function extract(sc, text, boost) {
+  const key = hashStr(NOTES_P + (boost || "") + text + sc.slang);
+  if (MEMO.has(key)) return MEMO.get(key);
+  const out = await ai({ tier: "fast", cache: true, max: 3000, temp: 0.1, system: sysFor(sc.slang), prompt: NOTES_P + (boost || "") + "\n\nSOURCE:\n" + text });
+  MEMO.set(key, out); return out;
+}
+const chunkText = (sc, c, pages) => (sc.ds.length > 1 ? "### " + c.d + "\n" : "") + c.items.filter((x) => !pages || pages.includes(x.p)).map(pgFmt).join("\n\n");
+async function gather(sc) {
+  let chunks = chunkScope(sc); if (!chunks.length) throw noText();
+  const allPages = chunks.reduce((a, c) => a + c.pages.length, 0), all = chunks.length;
+  if (sc.fast) chunks = evenly(chunks, 8);
+  attachTerms(chunks);
+  const res = new Array(chunks.length).fill(null), fails = []; let done = 0;
+  await pmap(chunks, 3, async (c, i) => { try { res[i] = await extract(sc, c.text); } catch (e) { if (e.quota) throw e; fails.push(i); } step("قراءة المصدر " + ++done + "/" + chunks.length); });
+  for (const i of fails.slice()) { step("إعادة محاولة الجزء " + (i + 1)); try { res[i] = await extract(sc, chunks[i].text); } catch (e) { if (e.quota) throw e; } }
+  if (!sc.fast) {
+    step("تدقيق التغطية"); const todo = [];
+    chunks.forEach((c, i) => { if (res[i] == null) return; const bad = checkNotes(c, res[i]); if (bad.length) todo.push([c, i, bad]); });
+    let n = 0;
+    await pmap(todo, 3, async ([c, i, bad]) => { try { res[i] += "\n" + (await extract(sc, chunkText(sc, c, bad), "\nIMPORTANT: a previous pass missed material from these pages. Be exhaustive: every sentence of these pages must be represented.")); } catch (e) { if (e.quota) throw e; } step("إكمال النقص " + ++n + "/" + todo.length); });
+  }
+  const miss = []; let covered = 0, tsum = 0, tn = 0;
+  chunks.forEach((c, i) => { const cited = res[i] == null ? new Set() : citedSet(res[i]), nl = res[i] == null ? "" : norm4(res[i]); c.pages.forEach((p) => { if (cited.has(p)) covered++; else miss.push((sc.ds.length > 1 ? c.d + ":" : "") + "p." + p); if ((c.kt[p] || []).length >= 3) { tsum += termHit(c, p, nl); tn++; } }); });
+  return { chunks, notes: res, cov: { pagesTotal: allPages, covered, missing: miss, sampled: sc.fast && chunks.length < all, terms: tn ? Math.round((tsum / tn) * 100) : null } };
+}
+async function perChunk(sc, fn) {
+  let chunks = chunkScope(sc); if (!chunks.length) throw noText();
+  const allPages = chunks.reduce((a, c) => a + c.pages.length, 0), all = chunks.length;
+  if (sc.fast) chunks = evenly(chunks, 8);
+  const res = new Array(chunks.length).fill(null), fails = []; let done = 0;
+  await pmap(chunks, 3, async (c, i) => { try { res[i] = await fn(c, i); } catch (e) { if (e.quota) throw e; fails.push(i); } step("معالجة المصدر " + ++done + "/" + chunks.length); });
+  for (const i of fails.slice()) { step("إعادة محاولة الجزء " + (i + 1)); try { res[i] = await fn(chunks[i], i); } catch (e) { if (e.quota) throw e; } }
+  const miss = []; let covered = 0;
+  chunks.forEach((c, i) => { if (res[i] != null) covered += c.pages.length; else c.pages.forEach((p) => miss.push((sc.ds.length > 1 ? c.d + ":" : "") + "p." + p)); });
+  return { chunks, res, cov: { pagesTotal: allPages, covered, missing: miss, sampled: sc.fast && chunks.length < all, terms: null } };
+}
+function noteBatches(g, size = 11000) {
+  const out = []; let cur = null, multi = g.chunks.some((c) => c.d !== g.chunks[0].d);
+  g.chunks.forEach((c, i) => { const n = g.notes[i]; if (n == null) return; const txt = (multi ? "### " + c.d + "\n" : "") + n.trim(); if (!cur || cur.text.length + txt.length > size) { cur = { text: "", pages: [] }; out.push(cur); } cur.text += txt + "\n\n"; cur.pages.push(...c.pages); });
+  return out;
+}
+const pr = (pages) => { const a = Math.min(...pages), b = Math.max(...pages); return a === b ? "p." + a : "pp." + a + "–" + b; };
+function covHtml(cv) {
+  const pct = cv.pagesTotal ? Math.round((cv.covered / cv.pagesTotal) * 100) : 100, ok = !cv.missing.length && !cv.sampled;
+  let h = '<div class="card cov ' + (ok ? "ok" : "warn") + '"><b>' + (ok ? "✅ " : "⚠ ") + "تغطية المصدر: " + pct + "%</b> · " + cv.covered + "/" + cv.pagesTotal + " صفحة" + (cv.terms != null ? " · مصطلحات مستخرجة " + cv.terms + "%" : "");
+  if (cv.sampled) h += '<br><span class="mu">الوضع السريع: عيّنات فقط. اختر «شامل» لتغطية كل الصفحات.</span>';
+  if (cv.missing.length) h += '<br><span class="mu">لم تُعالج: ' + esc(cv.missing.slice(0, 25).join("، ")) + (cv.missing.length > 25 ? "…" : "") + " — أعد التشغيل لإكمالها (ما اكتمل محفوظ ولن يُخصم مجدداً).</span>";
+  return h + "</div>";
+}
+const stripExam = (s) => { const i = s.indexOf("@@EXAM@@"); return i < 0 ? [s.trim(), ""] : [s.slice(0, i).trim(), s.slice(i + 8).trim()]; };
+function show(title, out, sc, cv, name) { const html = md(out); openRes(title, (cv ? covHtml(cv) : "") + '<div class="md card">' + html + "</div>" + barHtml()); wireBar(name || title + " " + nameOf(sc), html, out); }
+
+const RUN = {
+  async summary(sc, o) {
+    const short = o.len === "s", sys = sysFor(sc.lang), ex = sc.extra;
+    if (!sc.full) {
+      const src = sc.ds.length ? await retrieveH(sc.ds, sc.topic, 13000, sc.range) : "";
+      let out = await ai({ system: sys, cache: true, max: 3500, prompt: "Write a " + (short ? "SHORT (about 15 bullet lines)" : "detailed, high-yield") + " study summary in Markdown: ## headings, bullets, **bold** key terms, a table when comparing, exact numbers/units, cite [p.N] when SOURCE has pages, and finish with 5 exam-point bullets (heading in the output language)." + ex + "\n\n" + (src ? "Focus: " + sc.topic + "\n\nSOURCE:\n" + src : "TOPIC (from standard references): " + sc.topic) });
+      return show("ملخص", verifyCites(out, sc.ds), sc, null);
+    }
+    const g = await gather(sc), bs = noteBatches(g); if (!bs.length) throw noText();
+    const parts = await pmap(bs, 2, (b, i) => { step("كتابة الملخص " + (i + 1) + "/" + bs.length); return ai({ tier: "smart", cache: true, system: sys, max: 4500, temp: 0.3, prompt: "Turn the NOTES below into a polished, well-organised study summary section in Markdown (## headings, bullets, **bold** key terms, tables for comparisons). " + (short ? "SHORT version: keep every topic but only the highest-yield facts, one short line each. " : "Do NOT drop or merge away ANY fact, number, value or list item; every note must appear. ") + "Keep the [p.N] markers. After the content add a line '@@EXAM@@' followed by 2-3 high-yield exam bullets for this part." + ex + "\n\nNOTES (" + pr(b.pages) + "):\n" + b.text }); });
+    const body = [], exam = [];
+    parts.forEach((p) => { const [a, b] = stripExam(p); body.push(a); b.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 2).forEach((l) => exam.push(l)); });
+    let out = body.join("\n\n");
+    if (exam.length) out += "\n\n## " + (sc.lang === "ar" ? "نقاط الامتحان" : "Exam points") + "\n" + exam.slice(0, 20).map((l) => (/^[-*•\d]/.test(l) ? l : "- " + l)).join("\n");
+    show("ملخص", verifyCites(out, sc.ds), sc, g.cov);
+  },
+  async mindmap(sc, o) {
+    const ex = sc.extra, root = { t: sc.topic || nameOf(sc) || "Mind Map", c: [] }; let cov = null;
+    const rule = "Rules: every node is a SHORT phrase (max 9 words) with real content only (definitions, causes, classifications, numbers, drugs, structures); never placeholders. No duplicates. No [p.N] markers.";
+    if (!sc.full) {
+      const src = sc.ds.length ? await retrieveH(sc.ds, sc.topic, 13000, sc.range) : ""; step("بناء الخريطة");
+      const j = await jsonAI({ tier: "smart", cache: true, system: sysFor(sc.lang), max: 5000, prompt: 'Build a rich study mind map as ONE JSON object only: {"t":"root title","c":[{"t":"branch","c":[{"t":"sub","c":[{"t":"detail"}]}]}]}. 6-8 main branches covering the material completely, each with 3-6 children, children may have 2-4 detail nodes. ' + rule + ex + "\n\nTOPIC: " + sc.topic + (src ? "\n\nSOURCE:\n" + src : "") });
+      const r = normTree(Array.isArray(j) ? { t: sc.topic, c: j } : j); if (r) { root.t = r.t || root.t; root.c = r.c; }
+    } else {
+      const g = await gather(sc), bs = noteBatches(g); if (!bs.length) throw noText(); cov = g.cov;
+      const many = bs.length > 1;
+      const rs = await pmap(bs, 2, (b, i) => { step("رسم فروع " + (i + 1) + "/" + bs.length); return jsonAI({ tier: "smart", cache: true, system: sysFor(sc.lang), max: 5000, prompt: 'Convert the NOTES into mind-map branches as ONE JSON object only: {"c":[{"t":"branch","c":[{"t":"sub","c":[{"t":"detail"}]}]}]}. Make ' + (many ? "2-4" : "6-8") + " branches that together cover EVERY note (drop nothing, group related notes), each branch with 3-6 children, children may have 2-4 detail nodes. " + rule + ex + "\n\nNOTES (" + pr(b.pages) + "):\n" + b.text }); });
+      rs.forEach((j) => { const r = normTree(Array.isArray(j) ? { t: "x", c: j } : { t: "x", c: j.c || j.children || [] }); if (r) root.c.push(...r.c); });
+    }
+    if (!root.c.length) throw new Error("لم أستطع بناء الخريطة، جرّب موضوعاً أوضح");
+    step("رسم الخريطة"); const title = root.t;
+    const m = await drawMap(normTree(root), { rtl: sc.lang === "ar", source: sc.ds[0] ? sc.ds[0].name : "" });
+    const url = await new Promise((r) => m.cv.toBlob((b) => r(URL.createObjectURL(b)), "image/png"));
+    openRes("خريطة ذهنية", (cov ? covHtml(cov) : "") + '<div class="mmbar"><button class="mini" id="zo">' + I("zoom-out") + '</button><button class="mini" id="zf">' + I("scan") + '</button><button class="mini" id="zi">' + I("zoom-in") + '</button><span>مرّر لتحريك الخريطة · أزرار التكبير</span></div><div class="mmwrap" id="mmw"><img id="mmi" alt="" src="' + url + '"></div>' + barHtml('<button class="btn g" id="rpng">' + I("image") + " PNG</button>"));
+    const img = $("mmi"), fit = Math.min(1, (Math.min(innerWidth, 900) - 26) / m.W); let z = Math.max(fit, Math.min(1, 0.6));
+    const setZ = (v) => { z = Math.max(fit * 0.9, Math.min(2, v)); img.style.width = Math.round(m.W * z) + "px"; }; setZ(z);
+    $("zi").onclick = () => setZ(z * 1.25); $("zo").onclick = () => setZ(z / 1.25); $("zf").onclick = () => setZ(fit);
+    $("rpng").onclick = async () => { try { toast("جاري الإرسال…"); await sendBlob(await new Promise((r) => m.cv.toBlob(r, "image/png")), fileName(title, "png"), "🧠 " + title); } catch (e) { toast("⚠ " + e.message); } };
+    wireBar(title, "", outline(normTree(root)), () => mapPdf(m, title));
+  },
+  async compare(sc, o) {
+    const ex = sc.extra, sys = sysFor(sc.lang) + " You are a ruthless medical examiner building comparison tables that expose exactly where students make mistakes. Output Markdown only: for each comparison a '## ' heading, then ONE table (first row header, then |---| separator, every row starts and ends with '|', first column = feature in **bold**, short phrases only, exact numbers/units, 4-8 rows). After the tables add 3-4 'exam trap' bullets (heading in the output language). No intro, no outro.";
+    if (!sc.full) {
+      const src = sc.ds.length ? await retrieveH(sc.ds, sc.topic, 13000, sc.range) : "";
+      const out = await ai({ system: sys, cache: true, max: 3500, prompt: "Compare: " + sc.topic + ex + (src ? "\n\nSOURCE:\n" + src : "") });
+      return show("جدول مقارنة", out, sc, null, "مقارنة " + sc.topic);
+    }
+    const g = await gather(sc), bs = noteBatches(g); if (!bs.length) throw noText();
+    const parts = await pmap(bs, 2, (b, i) => { step("بناء الجداول " + (i + 1) + "/" + bs.length); return ai({ tier: "smart", cache: true, system: sys, max: 3500, prompt: "From the NOTES below build comparison tables for EVERY group of similar or easily-confused items they contain (similar structures, overlapping diseases, similar drugs, mixed classifications), up to 4 tables for this part. If the notes contain no confusable items write nothing." + ex + "\n\nNOTES (" + pr(b.pages) + "):\n" + b.text }); });
+    show("جدول مقارنة", parts.filter((p) => p.trim()).join("\n\n") || "—", sc, g.cov, "مقارنة " + nameOf(sc));
+  },
+  async guide(sc, o) {
+    const ex = sc.extra, sys = sysFor(sc.lang);
+    const P = (n) => "Create a STUDY GUIDE in Markdown (headings in the output language): ### Key Concepts (bullets with **bold** terms, keep [p.N]) ; ### Glossary (table: Term | Definition, EVERY term in the notes) ; ### Short-answer Questions (" + n + " numbered questions, each followed by its answer in one sentence). Do not drop any fact. Use ONLY the given material.";
+    if (!sc.full) {
+      const src = sc.ds.length ? await retrieveH(sc.ds, sc.topic, 13000, sc.range) : "";
+      const out = await ai({ system: sys, cache: true, max: 4500, prompt: P(8) + ex + "\n\n" + (src ? "SOURCE:\n" + src : "TOPIC: " + sc.topic) });
+      return show("دليل دراسة", verifyCites(out, sc.ds), sc, null, "دليل دراسة " + sc.topic);
+    }
+    const g = await gather(sc), bs = noteBatches(g); if (!bs.length) throw noText();
+    const parts = await pmap(bs, 2, (b, i) => { step("كتابة الدليل " + (i + 1) + "/" + bs.length); return ai({ tier: "smart", cache: true, system: sys, max: 4500, prompt: P(5) + ex + "\n\nNOTES (" + pr(b.pages) + "):\n" + b.text }); });
+    const out = parts.map((p, i) => "## " + (sc.lang === "ar" ? "الجزء " : "Part ") + (i + 1) + " · " + pr(bs[i].pages) + "\n" + p).join("\n\n");
+    show("دليل دراسة", verifyCites(out, sc.ds), sc, g.cov, "دليل دراسة " + nameOf(sc));
+  },
+  async glossary(sc, o) {
+    const ex = sc.extra, ask = async (src) => {
+      const a = await jsonAI({ tier: "fast", cache: true, system: sysFor(sc.lang), max: 3500, prompt: 'List EVERY medical term, structure, drug, abbreviation and concept defined or explained in the SOURCE as ONE JSON object: {"terms":[{"t":"term (as written in the source)","d":"concise definition in the output language, max 30 words"}]}. Use ONLY the SOURCE; no duplicates.' + ex + "\n\nSOURCE:\n" + src });
+      return (Array.isArray(a) ? a : a.terms || []).map((x) => ({ t: flat(x.t ?? x.term), d: flat(x.d ?? x.definition) })).filter((x) => x.t && x.d);
+    };
+    let rows = [], cov = null;
+    if (!sc.full) rows = await ask(sc.ds.length ? await retrieveH(sc.ds, sc.topic, 13000, sc.range) : "TOPIC: " + sc.topic);
+    else { const g = await perChunk(sc, (c) => ask(c.text)); cov = g.cov; g.res.forEach((r) => { if (r) rows.push(...r); }); }
+    const seen = new Set(); rows = rows.filter((r) => { const k = r.t.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.t.localeCompare(b.t));
+    if (!rows.length) throw new Error("لم أجد مصطلحات، جرّب نطاقاً آخر");
+    const c = (s) => String(s).replace(/\|/g, "/").replace(/\n/g, " ");
+    const out = "| " + (sc.lang === "ar" ? "المصطلح | التعريف" : "Term | Definition") + " |\n|---|---|\n" + rows.map((r) => "| **" + c(r.t) + "** | " + c(r.d) + " |").join("\n");
+    show("مسرد المصطلحات", out, sc, cov, "مسرد " + nameOf(sc));
+  },
+  async flash(sc, o) {
+    const n = o.n, ex = sc.extra;
+    const ask = async (src, k) => {
+      const a = await jsonAI({ system: sysFor(sc.lang), cache: true, prompt: "Create exactly " + k + ' flashcards as ONE JSON object: {"cards":[{"f":"front","b":"back"}]}. Each card tests ONE short fact (front = question or term, back = concise answer, max 40 words). ' + (src ? "Use ONLY facts in the SOURCE; copy terms, numbers and units exactly. Cover the most testable facts of the whole SOURCE evenly. " : "Use standard references. ") + "No duplicates, no numbering." + ex + "\n\n" + (src ? "SOURCE:\n" + src : "TOPIC: " + sc.topic) });
+      return (Array.isArray(a) ? a : a.cards || a.flashcards || []).map(cardOf).filter(Boolean);
+    };
+    let cards = [], cov = null, cap = n;
+    if (!sc.full) { const src = sc.ds.length ? await retrieveH(sc.ds, sc.topic, 12000, sc.range) : ""; for (let i = 0; i < n; i += 20) { step("بطاقات " + (i + 1) + "…"); cards = cards.concat(await ask(src, Math.min(20, n - i))); } }
+    else { const g = await perChunk(sc, (c) => ask(c.text, DENS.flash[sc.dens])); cov = g.cov; g.res.forEach((r) => { if (r) cards.push(...r); }); cap = 1e9; }
+    const seen = new Set(); cards = cards.filter((c) => { const k = c.f.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, cap);
+    if (!cards.length) throw new Error("لم أستطع توليد بطاقات، جرّب موضوعاً أوضح");
+    const deck = { id: rid(), name: (nameOf(sc) || "Deck").slice(0, 40), ts: Date.now(), cards: cards.map((c) => ({ f: c.f, b: c.b, ease: 2.5, int: 0, reps: 0, due: 0 })) };
+    decks.unshift(deck); saveDecks(); buzz();
+    const html = deckHtml(deck);
+    openRes("فلاش كاردز", (cov ? covHtml(cov) : "") + '<div class="card">تم حفظ <b>' + deck.cards.length + '</b> بطاقة في تبويب «المراجعة».</div><div class="bar"><button class="btn w" id="stdy">' + I("play") + ' ابدأ المراجعة الآن</button></div><div class="md card"><div class="tw">' + html + "</div></div>" + barHtml());
+    $("stdy").onclick = () => { $("res").classList.remove("on"); go("cards"); study(deck.id, true); };
+    wireBar("بطاقات: " + deck.name, html, deck.cards.map((c) => c.f + " :: " + c.b).join("\n"));
+  },
+  async quiz(sc, o) {
+    const n = o.n, ex = sc.extra;
+    const ask = async (src, k) => {
+      const a = await jsonAI({ system: sysFor(sc.lang), max: 6000, cache: true, prompt: "Create exactly " + k + ' multiple-choice questions as ONE JSON object: {"questions":[{"q":"stem","o":["A text","B text","C text","D text"],"a":0,"e":"one-sentence explanation"}]} where a = 0-based index of the correct option. ' + (src ? "If the SOURCE already contains MCQs, extract them exactly as written (solve the answer if not given). Otherwise write exam-style questions using ONLY the SOURCE, covering its different topics. " : "Write exam-style questions from standard references. ") + "Exactly 4 options (or as in the source), vary the position of the correct answer, plausible distractors, no 'all of the above'. Explanations in the output language." + ex + "\n\n" + (src ? "SOURCE:\n" + src : "TOPIC: " + sc.topic) });
+      return (Array.isArray(a) ? a : a.questions || a.items || []).map(quizOf).filter(Boolean);
+    };
+    let items = [], cap = n, qcov = null;
+    if (!sc.full) { const src = sc.ds.length ? await retrieveH(sc.ds, sc.topic, 12000, sc.range) : ""; for (let i = 0; i < n; i += 10) { step("أسئلة " + (i + 1) + "…"); items = items.concat(await ask(src, Math.min(10, n - i))); } }
+    else { const g = await perChunk(sc, (c) => ask(c.text, DENS.quiz[sc.dens])); g.res.forEach((r) => { if (r) items.push(...r); }); cap = 1e9; qcov = g.cov; }
+    const seen = new Set(); items = items.filter((x) => { const k = x.q.slice(0, 60).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, cap);
+    if (!items.length) throw new Error("لم أستطع توليد أسئلة صالحة، جرّب موضوعاً أوضح");
+    Q = { items: sc.full ? shuffle(items) : items, i: 0, score: 0, wrong: [], title: nameOf(sc) || "Quiz", cov: qcov }; quizShow();
+  },
+};
+const flat = (v) => (v == null ? "" : Array.isArray(v) ? v.map(flat).join("\n") : typeof v === "object" ? Object.values(v).map(flat).join(" ") : String(v).trim());
+function cardOf(c) { if (!c || typeof c !== "object") return null; const f = flat(c.f ?? c.front ?? c.q ?? c.question ?? c.term ?? c.Q), b = flat(c.b ?? c.back ?? c.a ?? c.answer ?? c.definition ?? c.A); return f && b ? { f, b } : null; }
+function quizOf(x) {
+  if (!x || typeof x !== "object") return null;
+  const q = flat(x.q ?? x.question), o = (x.o ?? x.options ?? x.choices ?? []).map((t) => flat(t).replace(/^\(?[A-Ea-e][\.\)]\s+/, "")).filter(Boolean);
+  let a = x.a ?? x.answer ?? x.correct; if (typeof a === "string") { const s = a.trim(); a = /^[A-Ea-e]$/.test(s) ? s.toUpperCase().charCodeAt(0) - 65 : /^\d+$/.test(s) ? +s : o.findIndex((t) => t.toLowerCase() === s.toLowerCase()); }
+  if (!q || o.length < 2 || !Number.isInteger(a) || a < 0 || a >= o.length) return null;
+  return { q, o, a, e: flat(x.e ?? x.explanation ?? "") };
+}
+const L4 = "ABCDEFGHIJ";
+function quizShow() {
+  const q = Q.items[Q.i];
+  if (!q) {
+    const pct = Math.round((Q.score / Q.items.length) * 100);
+    const html = Q.items.map((x, i) => '<div class="q"><b>' + (i + 1) + ". " + esc(x.q) + '</b><ol type="A">' + x.o.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ol><div>✔ " + L4[x.a] + " — " + esc(x.e || "") + "</div></div>").join("");
+    openRes("النتيجة", (Q.cov ? covHtml(Q.cov) : "") + '<div class="card" style="text-align:center"><div style="font:900 40px Orbitron,sans-serif;color:var(--r2)">' + Q.score + " / " + Q.items.length + "</div><div>" + pct + "% " + (pct >= 85 ? "— validated." : pct >= 60 ? "— مقبول، لكن RAM يتسرب." : "— corrupted sectors. أعد المذاكرة.") + '</div></div><div class="bar">' + (Q.wrong.length ? '<button class="btn" id="qw">' + I("rotate-ccw") + " أعد الخاطئة (" + Q.wrong.length + ")</button>" : "") + '<button class="btn g" id="qd">' + I("layers") + " حوّلها لبطاقات</button></div>" + barHtml());
+    wireBar("اختبار: " + Q.title, html, Q.items.map((x, i) => i + 1 + ". " + x.q + "\n" + x.o.map((t, k) => L4[k] + ") " + t).join("\n") + "\nAnswer: " + L4[x.a]).join("\n\n"));
+    if ($("qw")) $("qw").onclick = () => { Q = { ...Q, items: Q.wrong, i: 0, score: 0, wrong: [] }; quizShow(); };
+    $("qd").onclick = () => { const deck = { id: rid(), name: ("MCQ " + Q.title).slice(0, 40), ts: Date.now(), cards: Q.items.map((x) => ({ f: x.q, b: x.o[x.a] + (x.e ? "\n" + x.e : ""), ease: 2.5, int: 0, reps: 0, due: 0 })) }; decks.unshift(deck); saveDecks(); toast("تمت الإضافة إلى المراجعة"); };
+    return;
+  }
+  openRes("سؤال " + (Q.i + 1) + " / " + Q.items.length, '<div class="prog"><i style="width:' + (Q.i / Q.items.length) * 100 + '%"></i></div><div class="card md" dir="auto" style="margin-top:12px;font-size:15px;line-height:1.9">' + esc(q.q) + '</div><div id="qo">' + q.o.map((t, i) => '<button class="qopt" dir="auto" data-i="' + i + '"><b>' + L4[i] + ".</b> " + esc(t) + "</button>").join("") + '</div><div id="qe"></div>');
+  $("qo").onclick = (e) => {
+    const b = e.target.closest(".qopt"); if (!b || b.dataset.done) return; const i = +b.dataset.i;
+    $("qo").querySelectorAll(".qopt").forEach((x) => { x.dataset.done = 1; if (+x.dataset.i === q.a) x.classList.add("ok"); });
+    if (i === q.a) { Q.score++; buzz(); } else { b.classList.add("no"); Q.wrong.push(q); buzz("error"); }
+    $("qe").innerHTML = (q.e ? '<div class="card md" dir="auto">' + md(q.e) + "</div>" : "") + '<button class="btn w" id="qn">' + (Q.i + 1 >= Q.items.length ? "النتيجة" : "التالي") + "</button>";
+    $("qn").onclick = () => { Q.i++; quizShow(); };
+  };
+}
+
+// صورة / صوت
+$("ipick").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+  openRes("حل من صورة", '<div class="empty"><div class="think" style="justify-content:center"><i></i><i></i><i></i></div>ULTRON يقرأ الصورة…</div>');
+  try {
+    const url = await new Promise((res) => { const im = new Image(), r = new FileReader(); r.onload = () => { im.onload = () => { const s = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", 0.82)); }; im.src = r.result; }; r.readAsDataURL(f); });
+    const out = await ai({ vision: true, tier: "smart", max: 3500, temp: 0.2, messages: [{ role: "user", content: [{ type: "text", text: TOOLSYS + "\nThe image shows a study page or exam question. If it contains MCQs: solve each one, give the correct option and a 1-2 line reason. If it is a figure/diagram: name every labeled structure. Otherwise: transcribe and explain briefly. Use Markdown." }, { type: "image_url", image_url: { url } }] }] });
+    const html = md(out); openRes("حل من صورة", '<div class="md card">' + html + "</div>" + barHtml()); wireBar("حل من صورة", html, out);
+  } catch (er) { $("resb").innerHTML = '<div class="empty">⚠️ ' + esc(er.message || String(er)) + "</div>"; }
+};
+$("apick").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+  if (f.size > 20e6) return toast("الملف أكبر من 20MB، قصّه أو اضغطه");
+  openRes("تفريغ محاضرة", '<div class="empty"><div class="think" style="justify-content:center"><i></i><i></i><i></i></div>جاري التفريغ… قد يستغرق دقيقة</div>');
+  try {
+    const text = await stt(f, f.name || "a.m4a"); if (!text.trim()) throw new Error("لم أسمع كلاماً واضحاً");
+    const id = rid(), name = ("🎧 " + f.name.replace(/\.[^.]+$/, "")).slice(0, 60), d = { id, name, kind: "txt", pages: virtualPages(text), ts: Date.now() };
+    await dbPut(d); docs.unshift(d); sel.push(id); saveSel(); srcChip();
+    openRes("تفريغ محاضرة", '<div class="card">✅ حُفظ كمصدر باسم <b>' + esc(name) + '</b> وتم تحديده. لخّصه الآن من «الأدوات».</div><div class="md card">' + md(text) + "</div>" + barHtml()); wireBar("تفريغ: " + name, md(text), text);
+  } catch (er) { $("resb").innerHTML = '<div class="empty">⚠️ ' + esc(er.message || String(er)) + "</div>"; }
+};
+
+// ---------- المراجعة (SM-2) ----------
+const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+const fmtIv = (c, q) => { const m = (sm2(c, q).due - Date.now()) / 6e4; return m < 60 ? Math.max(1, Math.round(m)) + "د" : m < 1440 ? Math.round(m / 60) + "س" : Math.round(m / 1440) + "ي"; };
+function deckHtml(d) { return "<table><tr><th>Front</th><th>Back</th></tr>" + d.cards.map((c) => "<tr><td>" + esc(c.f) + "</td><td>" + esc(c.b) + "</td></tr>").join("") + "</table>"; }
+function renderCards() {
+  const now = Date.now(); let h = '<div class="h">' + I("layers") + "مراجعتي</div>";
+  if (!decks.length) h += '<div class="empty">لا توجد بطاقات بعد.<br>أنشئها من «الأدوات ← فلاش كاردز» أو حوّل نتيجة اختبار إلى بطاقات.<br>تُراجع بخوارزمية SM-2 بلا استهلاك أي رصيد.</div>';
+  decks.forEach((d) => {
+    const due = d.cards.filter((c) => (c.due || 0) <= now).length;
+    h += '<div class="card"><div class="doc"><div class="nm"><b>' + esc(d.name) + "</b><small>" + d.cards.length + ' بطاقة · المستحقة الآن: <b style="color:var(--r2)">' + due + '</b></small></div><button class="btn" data-s="' + d.id + '">' + I("play") + (due ? " ابدأ" : " راجع الكل") + '</button><button class="mini" data-x="' + d.id + '">' + I("trash-2") + '</button></div><div class="bar" style="margin:8px 0 0"><button class="btn g" data-pd="' + d.id + '">' + I("file-down") + ' PDF</button><button class="btn g" data-cp="' + d.id + '">' + I("copy") + " نسخ لـ PseudoCard</button></div></div>";
+  });
+  $("cardsbox").innerHTML = h; ic();
+  const q = (a, fn) => $("cardsbox").querySelectorAll("[" + a + "]").forEach((b) => (b.onclick = () => fn(b.getAttribute(a))));
+  q("data-s", (id) => { const d = decks.find((x) => x.id === id); study(id, !d.cards.some((c) => (c.due || 0) <= Date.now())); });
+  q("data-x", (id) => { if (confirm("حذف المجموعة؟")) { decks = decks.filter((d) => d.id !== id); saveDecks(); renderCards(); } });
+  q("data-pd", (id) => { const d = decks.find((x) => x.id === id); exportPdf("بطاقات: " + d.name, deckHtml(d)); });
+  q("data-cp", (id) => { const d = decks.find((x) => x.id === id); navigator.clipboard && navigator.clipboard.writeText(d.cards.map((c) => c.f.replace(/\n/g, " ") + " :: " + c.b.replace(/\n/g, " ")).join("\n")); toast("تم النسخ · الصقه في PseudoCard"); });
+}
+function study(id, all) {
+  const d = decks.find((x) => x.id === id); if (!d) return;
+  let queue = shuffle(d.cards.filter((c) => all || (c.due || 0) <= Date.now()));
+  if (!queue.length) { queue = shuffle(d.cards.slice()); toast("لا توجد مستحقة الآن — مراجعة كل البطاقات"); }
+  const total = queue.length; let done = 0;
+  const next = () => {
+    if (!queue.length) { saveDecks(); openRes("المراجعة", '<div class="empty">🎉 انتهت البطاقات.<br>راجعت ' + done + " بطاقة. عُد لاحقاً.</div>"); renderCards(); return; }
+    const c = queue[0]; let flipped = false;
+    openRes(d.name + " · " + Math.min(done + 1, total) + "/" + total, '<div class="prog"><i style="width:' + Math.min(100, (done / total) * 100) + '%"></i></div><div class="card fc" id="fc"></div><div id="ra"></div>');
+    const paint = () => {
+      $("fc").classList.toggle("back", flipped);
+      $("fc").innerHTML = '<span class="side">' + (flipped ? "الإجابة" : "السؤال") + '</span><div class="md" dir="auto">' + md(flipped ? c.b : c.f) + "</div>";
+      $("ra").innerHTML = flipped ? '<div class="rate">' + [[0, "مجدداً", "var(--no)"], [1, "صعب", ""], [2, "جيد", "var(--ok)"], [3, "سهل", "var(--r2)"]].map(([q, t, cl]) => '<button data-q="' + q + '"' + (cl ? ' style="color:' + cl + '"' : "") + ">" + t + "<small>" + fmtIv(c, q) + "</small></button>").join("") + "</div>" : '<button class="btn w" id="sh">' + I("rotate-3d") + " اقلب البطاقة</button>"; ic();
+    };
+    const flip = () => { const f = $("fc"); f.classList.add("turn"); setTimeout(() => { flipped = !flipped; paint(); f.classList.remove("turn"); }, 150); };
+    $("fc").onclick = flip;
+    $("ra").onclick = (e) => {
+      const b = e.target.closest("button"); if (!b) return; if (b.id === "sh") return flip();
+      const q = +b.dataset.q; Object.assign(c, sm2(c, q)); queue.shift(); if (q === 0) queue.push(c); else done++; saveDecks(); next();
+    };
+    paint();
+  };
+  next();
+}
+
+// ---------- لوحة التحكم ----------
+const VOICE_LIST = [["Kore", "Kore · هادئ"], ["Puck", "Puck · حيوي"], ["Charon", "Charon · رصين"], ["Aoede", "Aoede · ناعم"]];
+function openPanel() {
+  const q = quotaInfo, lim = q ? q.limit || DAILY : DAILY, unl = !!(q && q.unlimited), used = q ? (q.tracked ? q.used : localUsed()) : 0, left = unl ? Infinity : Math.max(0, lim - used);
+  let h = '<div class="h">' + I("sliders-horizontal") + "لوحة التحكم</div>";
+  h += '<div class="card"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px"><span>الرصيد اليومي</span><span style="direction:ltr;color:var(--r2)">' + (unl ? "∞" : fmtC(left) + " / " + lim) + '</span></div><div class="prog"><i style="width:' + (unl ? 100 : Math.max(0, (left / lim) * 100)) + '%"></i></div><div class="mu" style="margin-top:8px;line-height:1.9">يُحسب الرصيد بحجم العمل الفعلي: رسالة قصيرة أقل من نقطة، وملخص ملف كبير عدة نقاط. يتجدد منتصف الليل.</div></div>';
+  h += "<label>صوت القراءة</label>" + chipsHtml("voice", VOICE_LIST, voice) + '<div class="bar"><button class="btn g" id="vtest">' + I("volume-2") + " تجربة الصوت</button></div>";
+  h += "<label>القراءة التلقائية لردود المحادثة</label>" + chipsHtml("auto", [["1", "مفعّلة"], ["0", "متوقفة"]], speak ? "1" : "0");
+  h += "<label>لغة ناتج الأدوات</label>" + chipsHtml("lang", LANGS, LS.g("ul_lang", "auto"));
+  h += "<label>المظهر</label>" + chipsHtml("theme", [["dark", "داكن"], ["light", "فاتح"]], theme);
+  h += '<div class="bar" style="margin-top:16px"><button class="btn w" id="mynotes">' + I("star") + " ملاحظاتي (" + notes.length + ")</button></div>";
+  h += '<div class="bar"><button class="btn g" id="wipe">' + I("eraser") + ' مسح المحادثة</button><button class="btn g" id="wipeall" style="color:var(--no)">' + I("trash-2") + ' مسح كل بياناتي</button></div><div class="mu" style="margin-top:6px;text-align:center">ملفاتك وبطاقاتك ومحادثاتك محفوظة على جهازك فقط.</div>';
+  openSheet(h);
+  document.querySelectorAll("#sheet .chips").forEach((c) => (c.onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return; const v = b.dataset.v, n = c.dataset.n;
+    if (n === "voice") { voice = v; LS.s("ul_v", v); } else if (n === "auto") { speak = v === "1"; LS.s("ul_s", v); setSpk(); if (!speak) stopSay(); }
+    else if (n === "lang") LS.s("ul_lang", v); else if (n === "theme") { theme = v; LS.s("ul_t", v); setTheme(); }
+    c.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  }));
+  $("mynotes").onclick = openNotes;
+  $("vtest").onclick = () => { unlockAudio(); say("مرحباً، أنا ألترون. هذا هو صوت القراءة.", true, 1); };
+  $("wipe").onclick = () => { hist = []; saveHist(); render(); closeSheet(); toast("تم مسح المحادثة"); };
+  $("wipeall").onclick = () => { if (!confirm("سيتم حذف الملفات والبطاقات والمحادثات من هذا الجهاز. متأكد؟")) return; docs.forEach((d) => dbDel(d.id)); docs = []; sel = []; saveSel(); decks = []; saveDecks(); hist = []; saveHist(); render(); srcChip(); closeSheet(); toast("تم مسح كل البيانات"); };
+}
+$("menu").onclick = openPanel; $("tk").onclick = openPanel;
+
+// ---------- المصادر على طريقة NotebookLM: عارض الصفحات + دليل المصدر ----------
+function pageSheet(id, p) {
+  const d = docs.find((x) => x.id === id); if (!d) return;
+  p = Math.max(1, Math.min(d.pages.length, p)); const t = d.pages[p - 1] || "";
+  openSheet('<div class="h">' + I("file-text") + '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(d.name) + '</span><span class="pg">p.' + p + "/" + d.pages.length + '</span></div><div class="pgtxt" dir="auto">' + (t ? esc(t) : "<i>صفحة بلا نص</i>") + '</div><div class="bar"><button class="btn g" id="pgp">السابق</button><button class="btn g" id="pgn">التالي</button>' + (d.kind !== "txt" ? '<button class="btn" id="pgi">' + I("image") + " الصفحة الأصلية</button>" : "") + '</div><div id="pgv"></div>');
+  $("pgp").onclick = () => pageSheet(id, p - 1); $("pgn").onclick = () => pageSheet(id, p + 1);
+  if ($("pgi")) $("pgi").onclick = async () => { $("pgv").innerHTML = '<div class="empty">…</div>'; try { $("pgv").innerHTML = '<img alt="" src="' + (await pageImage(d, p)) + '">'; } catch (e) { $("pgv").innerHTML = '<div class="empty">' + esc(e.message || "") + "</div>"; } };
+}
+document.addEventListener("click", (e) => {
+  const s = e.target.closest && e.target.closest(".pg[data-p]"); if (!s) return;
+  const p = +s.dataset.p, pool = selDocs().length ? selDocs() : docs, d = pool.find((x) => x.pages[p - 1]) || pool[0];
+  if (d) pageSheet(d.id, p);
+});
+function showGuide(d) {
+  const g = d.guide;
+  openSheet('<div class="h">' + I("sparkles") + esc(d.name) + '</div><div class="card md" dir="auto">' + md(g.overview) + "</div>" + (g.topics.length ? '<label>المحاور الرئيسية</label><div class="chips">' + g.topics.map((t) => "<button disabled>" + esc(t) + "</button>").join("") + "</div>" : "") + '<label>أسئلة مقترحة — اضغط لتسأل ULTRON</label><div id="gq">' + g.questions.map((t, i) => '<button class="qopt" dir="auto" data-i="' + i + '">' + esc(t) + "</button>").join("") + "</div>");
+  $("gq").onclick = (e) => { const b = e.target.closest(".qopt"); if (!b) return; if (!sel.includes(d.id)) { sel.push(d.id); saveSel(); srcChip(); } closeSheet(); go("chat"); inp.value = g.questions[+b.dataset.i]; inp.oninput(); inp.focus(); };
+}
+async function srcGuide(d) {
+  if (!d) return; if (d.guide) return showGuide(d);
+  if (!INIT) return toast("افتح التطبيق من داخل تيليجرام");
+  const segs = segments([d], null, 4500); if (!segs.length) return toast("المصدر بلا نص. استخدم OCR أولاً");
+  toast("ULTRON يقرأ المصدر…"); const txt = evenly(segs, 3).join("\n"), lang = isAr(txt) ? "ar" : "en";
+  try {
+    const j = await jsonAI({ tier: "fast", max: 1500, system: sysFor(lang), prompt: 'Return ONE JSON object: {"overview":"3-4 sentence overview of this source","topics":["up to 8 main topics"],"questions":["5 smart questions a student could ask about this source"]}. Base it ONLY on the SOURCE.\n\nSOURCE:\n' + txt });
+    d.guide = { overview: String(j.overview || ""), topics: (j.topics || []).map(String).slice(0, 8), questions: (j.questions || []).map(String).slice(0, 5) };
+    if (!d.guide.questions.length) throw new Error("لم أستطع إنشاء الدليل");
+    await dbPut(d); showGuide(d); if (!hist.length) render();
+  } catch (e) { toast("⚠ " + (e.message || e)); }
+}
+
+// ---------- تشغيل ----------
+(async function init() {
+  setTheme(); setSpk(); setMode(); render(); srcChip(); usage();
+  if (!INIT) toast("افتح التطبيق من داخل البوت ليعمل الذكاء");
+  docs = ((await dbAll()) || []).sort((a, b) => b.ts - a.ts); sel = sel.filter((id) => docs.some((d) => d.id === id)); srcChip(); if (!hist.length) render(); for (const d of docs) if (normDoc(d)) dbPut(d); setTimeout(() => ensureIndex(docs), 2500);
+  setTimeout(() => $("sp").classList.add("x"), 1700);
+})();
+</script>
+</body>
+</html>
